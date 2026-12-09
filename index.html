@@ -371,7 +371,6 @@
       background-color: var(--bg-card);
     }
 
-    /* 網紅折扣碼 95 折互動列 */
     .promo-bar {
       max-width: 680px;
       margin: 0 auto 48px;
@@ -439,7 +438,6 @@
       min-height: 18px;
     }
 
-    /* 雙方案卡片網格 */
     .plan-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -584,6 +582,96 @@
       letter-spacing: 0.06em;
     }
 
+    /* ================= 4. EXPERIENCE 一日練習生體驗 ================= */
+    .experience-section {
+      border-top: 1px solid var(--border-light);
+      background-color: var(--bg-cream);
+    }
+
+    .exp-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .exp-visual {
+      position: relative;
+    }
+
+    .exp-img-box {
+      width: 100%;
+      height: 540px;
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+    }
+
+    .exp-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: sepia(8%) saturate(85%) contrast(96%);
+    }
+
+    .exp-vip-tag {
+      margin-top: 14px;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--champagne-gold);
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .exp-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .exp-step {
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-light);
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 16px;
+    }
+
+    .exp-step:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .exp-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-style: italic;
+      color: var(--champagne-gold);
+      line-height: 1.2;
+    }
+
+    .exp-step-title {
+      font-family: 'Cormorant Garamond', 'Noto Sans TC', serif;
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: var(--text-black);
+      margin-bottom: 6px;
+    }
+
+    .exp-step-desc {
+      font-size: 0.84rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+
+    .exp-cta-wrap {
+      margin-top: 34px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
     /* 頁尾極簡版權聲明 */
     footer {
       text-align: center;
@@ -603,6 +691,15 @@
 
       .plan-grid {
         grid-template-columns: 1fr;
+      }
+
+      .exp-layout {
+        grid-template-columns: 1fr;
+        gap: 38px;
+      }
+
+      .exp-img-box {
+        height: 380px;
       }
     }
 
@@ -809,7 +906,6 @@
         <p class="section-desc">專為喜歡追星也熱愛旅行的你設計，省去繁瑣交通與語言障礙，一次打包住宿、交通、翻譯、保險與明星同款行程。</p>
       </div>
 
-      <!-- 網紅折扣碼 95 折試算列 -->
       <div class="promo-bar">
         <div class="promo-label">合作網紅專屬折扣碼：輸入 <span>IDOL95</span> 享 <span>95 折</span>優惠</div>
         <div class="promo-controls">
@@ -819,9 +915,7 @@
         <div id="promoStatus" class="promo-status"></div>
       </div>
 
-      <!-- 雙方案對照卡片 -->
       <div class="plan-grid">
-        <!-- 方案 A：BUDGET IDOL -->
         <article class="plan-card">
           <p class="plan-badge">ESSENTIAL EDITION</p>
           <h3 class="plan-name">BUDGET IDOL｜小資族追星套裝</h3>
@@ -845,7 +939,6 @@
           <a href="#contact" class="plan-btn">預約諮詢小資方案</a>
         </article>
 
-        <!-- 方案 B：VIP IDOL -->
         <article class="plan-card vip">
           <p class="plan-badge">SIGNATURE EDITION</p>
           <h3 class="plan-name">VIP IDOL｜超豪華追星套裝</h3>
@@ -871,6 +964,68 @@
       </div>
 
       <p class="sim-price-note">※ 以上價格為大學行銷管理課程作業之模擬報價，非真實旅行社正式收費標準；合作網紅折扣碼享有 95 折優惠。</p>
+    </div>
+  </section>
+
+  <!-- 4. EXPERIENCE 一日練習生體驗 -->
+  <section id="experience" class="experience-section">
+    <div class="section-container">
+      <div class="section-header">
+        <p class="section-tag">VIP IDOL EXCLUSIVE</p>
+        <h2 class="section-title">EXPERIENCE · 一日練習生體驗</h2>
+        <p class="section-desc">專屬於 VIP IDOL 超豪華套裝的深度文化企劃，走進首爾專業練習室與造型空間，親身體驗偶像出道前的日常節奏。</p>
+      </div>
+
+      <div class="exp-layout">
+        <div class="exp-visual">
+          <div class="exp-img-box">
+            <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=1000&q=85" alt="首爾現代舞蹈練習室光影">
+          </div>
+          <p class="exp-vip-tag">INCLUDED IN VIP IDOL PACKAGE (NT$24,900)</p>
+        </div>
+
+        <div class="exp-content">
+          <div class="exp-timeline">
+            <div class="exp-step">
+              <span class="exp-num">01</span>
+              <div>
+                <h3 class="exp-step-title">K-POP 舞蹈與聲樂基礎課程</h3>
+                <p class="exp-step-desc">由首爾專業編舞師與聲樂教練小班指導，從基本律動暖身到熱門曲目副歌走位，零基礎也能輕鬆跟上節奏。</p>
+              </div>
+            </div>
+
+            <div class="exp-step">
+              <span class="exp-num">02</span>
+              <div>
+                <h3 class="exp-step-title">清潭洞韓系妝髮造型體驗</h3>
+                <p class="exp-step-desc">安排專業彩妝造型團隊依據個人五官氣質打造舞台感韓系妝髮，感受偶像登台前的精緻蛻變。</p>
+              </div>
+            </div>
+
+            <div class="exp-step">
+              <span class="exp-num">03</span>
+              <div>
+                <h3 class="exp-step-title">專業錄音室試唱與概念寫真拍攝</h3>
+                <p class="exp-step-desc">走進隔音錄音室體驗單曲配唱錄製，並於極簡攝影棚拍攝專屬雜誌風個人形象照，留下獨一無二的紀念。</p>
+              </div>
+            </div>
+
+            <div class="exp-step">
+              <span class="exp-num">04</span>
+              <div>
+                <h3 class="exp-step-title">隨行中韓翻譯與專屬成果紀錄</h3>
+                <p class="exp-step-desc">全程配備專業中韓翻譯，溝通零障礙；活動結束後提供精修概念照電子檔與結業紀念證書。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="exp-cta-wrap">
+            <a href="#contact" class="cta-btn">諮詢 VIP 練習生行程</a>
+          </div>
+        </div>
+      </div>
+
+      <p class="disclaimer-note">※ 註：一日練習生體驗為與首爾專業演藝培訓與造型機構合作之主題文化體驗課程，非特定經紀公司之練習生選秀或官方培訓。</p>
     </div>
   </section>
 
@@ -912,7 +1067,6 @@
       const budgetDisc = document.getElementById('budgetDiscountText');
       const vipDisc = document.getElementById('vipDiscountText');
 
-      // 接受任何合作網紅折扣碼格式（非空白且長度 >= 3），或直接輸入 IDOL95
       if (input.length >= 3) {
         budgetDisc.classList.add('active');
         vipDisc.classList.add('active');
