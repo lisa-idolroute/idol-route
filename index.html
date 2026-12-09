@@ -191,6 +191,7 @@
       text-transform: uppercase;
       border: 1px solid var(--text-black);
       transition: all 0.4s ease;
+      cursor: pointer;
     }
 
     .cta-btn:hover {
@@ -672,6 +673,148 @@
       flex-wrap: wrap;
     }
 
+    /* ================= 5. CONTACT 聯絡與行程諮詢 ================= */
+    .contact-section {
+      border-top: 1px solid var(--border-light);
+      background-color: var(--bg-card);
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 48px;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .contact-info-box {
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-light);
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .contact-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      margin-bottom: 8px;
+    }
+
+    .contact-slogan-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--champagne-gold);
+      margin-bottom: 6px;
+    }
+
+    .contact-slogan-zh {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .contact-list {
+      list-style: none;
+      margin-bottom: 28px;
+    }
+
+    .contact-list li {
+      font-size: 0.82rem;
+      color: var(--text-black);
+      padding: 10px 0;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .contact-list li span {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      color: var(--champagne-gold);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .gforms-box {
+      padding-top: 18px;
+      border-top: 1px solid var(--border-light);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .gforms-link {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      color: var(--text-black);
+      text-decoration: none;
+      border-bottom: 1px solid var(--text-black);
+      padding-bottom: 2px;
+    }
+
+    .gforms-link:hover {
+      color: var(--champagne-gold);
+      border-color: var(--champagne-gold);
+    }
+
+    .inquiry-form {
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-light);
+      padding: 36px 34px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--text-black);
+      margin-bottom: 8px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border-light);
+      background-color: #FFFFFF;
+      font-family: 'Montserrat', 'Noto Sans TC', sans-serif;
+      font-size: 0.84rem;
+      color: var(--text-black);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--champagne-gold);
+    }
+
+    textarea.form-control {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .form-feedback {
+      margin-top: 16px;
+      font-size: 0.82rem;
+      color: var(--champagne-gold);
+      line-height: 1.6;
+      min-height: 24px;
+    }
+
     /* 頁尾極簡版權聲明 */
     footer {
       text-align: center;
@@ -693,7 +836,8 @@
         grid-template-columns: 1fr;
       }
 
-      .exp-layout {
+      .exp-layout,
+      .contact-layout {
         grid-template-columns: 1fr;
         gap: 38px;
       }
@@ -742,12 +886,15 @@
     }
 
     @media (max-width: 620px) {
-      .spot-grid {
+      .spot-grid,
+      .form-row {
         grid-template-columns: 1fr;
       }
 
-      .plan-card {
-        padding: 34px 24px;
+      .plan-card,
+      .contact-info-box,
+      .inquiry-form {
+        padding: 30px 22px;
       }
     }
   </style>
@@ -1029,9 +1176,88 @@
     </div>
   </section>
 
+  <!-- 5. CONTACT 聯絡與行程諮詢 -->
+  <section id="contact" class="contact-section">
+    <div class="section-container">
+      <div class="section-header">
+        <p class="section-tag">INQUIRY & RESERVATION</p>
+        <h2 class="section-title">CONTACT · 行程諮詢與聯絡</h2>
+        <p class="section-desc">選擇你心儀的五天四夜同款方案或填寫合作網紅折扣碼，留下聯絡方式即可預約專屬行程顧問說明。</p>
+      </div>
+
+      <div class="contact-layout">
+        <!-- 左側品牌資訊 -->
+        <div class="contact-info-box">
+          <div>
+            <div class="contact-brand">IDOL ROUTE.</div>
+            <p class="contact-slogan-en">Your Idol. Your Seoul. Your Story.</p>
+            <p class="contact-slogan-zh">跟著 idol 遊世界！</p>
+
+            <ul class="contact-list">
+              <li>
+                <span>SERVICE SCOPE</span>
+                五天四夜明星同款行程（住宿・交通・保險・翻譯）
+              </li>
+              <li>
+                <span>PACKAGES</span>
+                小資族 NT$15,900（20人成團）／超豪華 NT$24,900（5–10人成團）
+              </li>
+              <li>
+                <span>PROMOTION</span>
+                合作網紅折扣碼享 95 折優惠
+              </li>
+            </ul>
+          </div>
+
+          <div class="gforms-box">
+            若需串接正式問卷或購買意願調查，可將下方連結替換為你的 Google Forms 表單網址：
+            <br>
+            <a href="#contact" class="gforms-link" onclick="alert('請在程式碼中將此連結替換為你的 Google Forms 網址。')">GOOGLE FORMS 諮詢問卷（待填入連結）</a>
+          </div>
+        </div>
+
+        <!-- 右側互動諮詢表單 -->
+        <form class="inquiry-form" onsubmit="submitInquiry(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="userName">您的稱呼 / NAME *</label>
+              <input type="text" id="userName" class="form-control" placeholder="例如：林小姐" required>
+            </div>
+            <div class="form-group">
+              <label for="userContact">聯絡信箱或 IG / EMAIL OR IG *</label>
+              <input type="text" id="userContact" class="form-control" placeholder="例如：@idolroute_fan" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="planSelect">偏好方案 / PACKAGE</label>
+              <select id="planSelect" class="form-control">
+                <option value="BUDGET IDOL 小資族追星套裝 (NT$15,900)">BUDGET IDOL 小資族追星套裝（NT$15,900）</option>
+                <option value="VIP IDOL 超豪華追星套裝 (NT$24,900)">VIP IDOL 超豪華追星套裝（NT$24,900）</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="formPromo">網紅折扣碼 / PROMO CODE (95折)</label>
+              <input type="text" id="formPromo" class="form-control" placeholder="選填，例如：IDOL95">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="userMessage">想造訪的地點類型或疑問 / MESSAGE</label>
+            <textarea id="userMessage" class="form-control" placeholder="例如：想了解聖水洞咖啡廳路線、成團日期或一日練習生體驗細節..."></textarea>
+          </div>
+
+          <button type="submit" class="cta-btn">送出諮詢申請 SEND</button>
+          <div id="formFeedback" class="form-feedback"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <!-- 極簡頁尾 -->
   <footer>
-    <p>© 2026 IDOL ROUTE. All Rights Reserved. | 大學行銷管理課程專題網站</p>
+    <p>© 2026 IDOL ROUTE. All Rights Reserved. | 大學行銷管理課程專題網站（作業模擬展示）</p>
   </footer>
 
   <!-- 互動功能腳本 -->
@@ -1076,6 +1302,17 @@
         vipDisc.classList.remove('active');
         statusEl.textContent = '請輸入合作網紅折扣碼（例如：IDOL95）以試算 95 折優惠。';
       }
+    }
+
+    function submitInquiry(event) {
+      event.preventDefault();
+      const name = document.getElementById('userName').value.trim();
+      const plan = document.getElementById('planSelect').value;
+      const promo = document.getElementById('formPromo').value.trim().toUpperCase();
+      const feedback = document.getElementById('formFeedback');
+
+      const promoText = promo ? `（已登記折扣碼：${promo}，享 95 折試算）` : '';
+      feedback.textContent = `感謝 ${name}！已收到你的「${plan}」諮詢紀錄${promoText}。此為課程專題互動示範，實際問卷可搭配 Google Forms 收集。`;
     }
   </script>
 
