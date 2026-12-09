@@ -84,6 +84,7 @@
     .nav-links a:hover,
     .nav-links a.active {
       color: var(--champagne-gold);
+      font-weight: 500;
     }
 
     /* 手機與平板漢堡選單按鈕 */
@@ -346,16 +347,54 @@
       font-weight: 300;
       color: var(--text-muted);
       line-height: 1.75;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       flex: 1;
     }
 
-    .spot-tag-line {
+    .spot-detail-panel {
+      display: none;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      background-color: var(--bg-card);
+      border-left: 2px solid var(--champagne-gold);
+      font-size: 0.78rem;
+      color: var(--text-black);
+      line-height: 1.65;
+    }
+
+    .spot-detail-panel.open {
+      display: block;
+    }
+
+    .spot-footer {
       padding-top: 14px;
       border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .spot-tag-line {
       font-size: 0.72rem;
       color: var(--text-black);
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
+    }
+
+    .detail-toggle-btn {
+      background: none;
+      border: none;
+      font-family: 'Montserrat', 'Noto Sans TC', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      color: var(--champagne-gold);
+      cursor: pointer;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+
+    .detail-toggle-btn:hover {
+      color: var(--text-black);
     }
 
     .disclaimer-note {
@@ -574,9 +613,79 @@
       color: var(--bg-cream);
     }
 
+    /* 五天四夜行程互動切換面板 */
+    .itinerary-box {
+      max-width: 1040px;
+      margin: 56px auto 0;
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-light);
+      padding: 34px 36px;
+    }
+
+    .itinerary-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .itinerary-heading {
+      font-family: 'Cormorant Garamond', 'Noto Sans TC', serif;
+      font-size: 1.45rem;
+      color: var(--text-black);
+    }
+
+    .day-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .day-btn {
+      padding: 7px 16px;
+      border: 1px solid var(--border-light);
+      background-color: transparent;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .day-btn:hover,
+    .day-btn.active {
+      background-color: var(--text-black);
+      color: var(--bg-cream);
+      border-color: var(--text-black);
+    }
+
+    .day-content-title {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-black);
+      margin-bottom: 8px;
+    }
+
+    .day-content-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .day-content-note {
+      font-size: 0.78rem;
+      color: var(--champagne-gold);
+      letter-spacing: 0.05em;
+    }
+
     .sim-price-note {
       max-width: 1040px;
-      margin: 28px auto 0;
+      margin: 24px auto 0;
       text-align: center;
       font-size: 0.73rem;
       color: var(--text-muted);
@@ -893,8 +1002,9 @@
 
       .plan-card,
       .contact-info-box,
-      .inquiry-form {
-        padding: 30px 22px;
+      .inquiry-form,
+      .itinerary-box {
+        padding: 28px 20px;
       }
     }
   </style>
@@ -906,11 +1016,11 @@
     <a href="#home" class="brand-logo">IDOL ROUTE.</a>
     <button class="menu-toggle" aria-label="開啟選單" onclick="toggleMenu()">☰</button>
     <ul class="nav-links" id="navLinks">
-      <li><a href="#home" onclick="closeMenu()">HOME</a></li>
-      <li><a href="#star-map" onclick="closeMenu()">STAR MAP</a></li>
-      <li><a href="#travel-plan" onclick="closeMenu()">TRAVEL PLAN</a></li>
-      <li><a href="#experience" onclick="closeMenu()">EXPERIENCE</a></li>
-      <li><a href="#contact" onclick="closeMenu()">CONTACT</a></li>
+      <li><a href="#home" class="nav-item active" onclick="closeMenu()">HOME</a></li>
+      <li><a href="#star-map" class="nav-item" onclick="closeMenu()">STAR MAP</a></li>
+      <li><a href="#travel-plan" class="nav-item" onclick="closeMenu()">TRAVEL PLAN</a></li>
+      <li><a href="#experience" class="nav-item" onclick="closeMenu()">EXPERIENCE</a></li>
+      <li><a href="#contact" class="nav-item" onclick="closeMenu()">CONTACT</a></li>
     </ul>
   </header>
 
@@ -960,7 +1070,13 @@
             </div>
             <h3 class="spot-name">聖水洞紅磚手沖咖啡空間</h3>
             <p class="spot-desc">由舊倉庫改建的極簡咖啡廳，常出現在多組人氣男團與女團成員的日常社群打卡照中，保留原始水泥肌理與大片自然採光。</p>
-            <div class="spot-tag-line">路線亮點：預約制窗口席位・手沖單品體驗</div>
+            <div id="detail-1" class="spot-detail-panel">
+              建議停留：90 分鐘｜動線安排：專車接駁避開週末午後排隊人潮｜適用方案：小資族 &amp; 超豪華套裝
+            </div>
+            <div class="spot-footer">
+              <span class="spot-tag-line">預約制窗口席位</span>
+              <button type="button" class="detail-toggle-btn" onclick="toggleDetail('detail-1', this)">詳情 DETAIL +</button>
+            </div>
           </div>
         </article>
 
@@ -975,7 +1091,13 @@
             </div>
             <h3 class="spot-name">清潭洞熟成韓牛與深夜食堂</h3>
             <p class="spot-desc">鄰近多家娛樂經紀公司，因隱密包廂設計與頂級韓牛料理成為藝人練習後與慶功聚餐的人氣名店，牆面留有眾多親筆簽名。</p>
-            <div class="spot-tag-line">路線亮點：免排隊預訂・專人全程點餐翻譯</div>
+            <div id="detail-2" class="spot-detail-panel">
+              建議停留：120 分鐘｜動線安排：提前訂位並由隨行翻譯協助點餐與烤肉說明｜適用方案：小資族 &amp; 超豪華套裝
+            </div>
+            <div class="spot-footer">
+              <span class="spot-tag-line">免排隊預訂・翻譯協助</span>
+              <button type="button" class="detail-toggle-btn" onclick="toggleDetail('detail-2', this)">詳情 DETAIL +</button>
+            </div>
           </div>
         </article>
 
@@ -986,11 +1108,17 @@
           <div class="spot-body">
             <div class="spot-meta">
               <span>HANNAM-DONG</span>
-              <span>ALBUM & MERCH</span>
+              <span>ALBUM &amp; MERCH</span>
             </div>
             <h3 class="spot-name">漢南洞黑膠與 K-POP 概念選物店</h3>
             <p class="spot-desc">結合音響試聽區、限量實體專輯與設計師周邊的複合式美學空間，可一次蒐集最新回歸專輯與韓國限定官方周邊。</p>
-            <div class="spot-tag-line">路線亮點：通路特典代購協助・專屬行李載運</div>
+            <div id="detail-3" class="spot-detail-panel">
+              建議停留：100 分鐘｜動線安排：協助確認通路特典與大型購物袋專車載運｜適用方案：小資族 &amp; 超豪華套裝
+            </div>
+            <div class="spot-footer">
+              <span class="spot-tag-line">專輯與周邊選物</span>
+              <button type="button" class="detail-toggle-btn" onclick="toggleDetail('detail-3', this)">詳情 DETAIL +</button>
+            </div>
           </div>
         </article>
 
@@ -1005,7 +1133,13 @@
             </div>
             <h3 class="spot-name">延南洞靜謐庭園可頌烘焙坊</h3>
             <p class="spot-desc">隱身在林蔭巷弄內的奶油色系烘焙坊，因偶像在 Vlog 中推薦其招牌開心果可頌與維也納咖啡而成為粉絲朝聖必訪名單。</p>
-            <div class="spot-tag-line">路線亮點：避開尖峰時段動線規劃</div>
+            <div id="detail-4" class="spot-detail-panel">
+              建議停留：75 分鐘｜動線安排：安排上午烘焙出爐時段造訪，減少售罄風險｜適用方案：小資族 &amp; 超豪華套裝
+            </div>
+            <div class="spot-footer">
+              <span class="spot-tag-line">Vlog 同款甜點</span>
+              <button type="button" class="detail-toggle-btn" onclick="toggleDetail('detail-4', this)">詳情 DETAIL +</button>
+            </div>
           </div>
         </article>
 
@@ -1020,7 +1154,13 @@
             </div>
             <h3 class="spot-name">乙支路復古排骨湯與經典韓食</h3>
             <p class="spot-desc">在地經營超過三十年的老字號韓食館，曾獲多檔韓國綜藝與偶像團綜拍攝介紹，品嚐最道地的首爾庶民風味。</p>
-            <div class="spot-tag-line">路線亮點：同款座位區留影・貼心口味調整</div>
+            <div id="detail-5" class="spot-detail-panel">
+              建議停留：90 分鐘｜動線安排：團體共餐座位預留，可依口味調整辣度｜適用方案：小資族 &amp; 超豪華套裝
+            </div>
+            <div class="spot-footer">
+              <span class="spot-tag-line">團綜同款料理</span>
+              <button type="button" class="detail-toggle-btn" onclick="toggleDetail('detail-5', this)">詳情 DETAIL +</button>
+            </div>
           </div>
         </article>
 
@@ -1034,8 +1174,14 @@
               <span>LANDMARK</span>
             </div>
             <h3 class="spot-name">盤浦漢江與經紀公司建築巡禮</h3>
-            <p class="spot-desc">走訪四大娛樂經紀公司周邊街區，傍晚前往韓劇與偶像寫真常見的漢江畔，體驗最道地的夜風野餐與城市天際線。</p>
-            <div class="spot-tag-line">路線亮點：專車點對點接駁・免轉乘步行負擔</div>
+            <p class="spot-desc">走訪娛樂經紀公司周邊街區，傍晚前往韓劇與偶像寫真常見的漢江畔，體驗最道地的夜風野餐與城市天際線。</p>
+            <div id="detail-6" class="spot-detail-panel">
+              建議停留：110 分鐘｜動線安排：專車點對點接駁，免去夜間轉乘與步行勞累｜適用方案：小資族 &amp; 超豪華套裝
+            </div>
+            <div class="spot-footer">
+              <span class="spot-tag-line">專車點對點接駁</span>
+              <button type="button" class="detail-toggle-btn" onclick="toggleDetail('detail-6', this)">詳情 DETAIL +</button>
+            </div>
           </div>
         </article>
       </div>
@@ -1110,6 +1256,23 @@
         </article>
       </div>
 
+      <!-- 互動功能：五天四夜行程企劃切換 -->
+      <div class="itinerary-box">
+        <div class="itinerary-header-row">
+          <h3 class="itinerary-heading">五天四夜行程亮點預覽</h3>
+          <div class="day-tabs">
+            <button type="button" class="day-btn active" onclick="switchDay(1, this)">DAY 1</button>
+            <button type="button" class="day-btn" onclick="switchDay(2, this)">DAY 2</button>
+            <button type="button" class="day-btn" onclick="switchDay(3, this)">DAY 3</button>
+            <button type="button" class="day-btn" onclick="switchDay(4, this)">DAY 4</button>
+            <button type="button" class="day-btn" onclick="switchDay(5, this)">DAY 5</button>
+          </div>
+        </div>
+        <div id="dayTitle" class="day-content-title">DAY 1｜抵達首爾・聖水洞美學咖啡巡禮</div>
+        <p id="dayDesc" class="day-content-desc">專車接機前往飯店辦理入住，午後走訪聖水洞紅磚手沖咖啡空間與熱門街區打卡，晚間享用同款韓式料理並適應首爾步調。</p>
+        <p id="dayNote" class="day-content-note">包含服務：專車接送・隨行翻譯・旅遊保險・精選住宿</p>
+      </div>
+
       <p class="sim-price-note">※ 以上價格為大學行銷管理課程作業之模擬報價，非真實旅行社正式收費標準；合作網紅折扣碼享有 95 折優惠。</p>
     </div>
   </section>
@@ -1180,13 +1343,12 @@
   <section id="contact" class="contact-section">
     <div class="section-container">
       <div class="section-header">
-        <p class="section-tag">INQUIRY & RESERVATION</p>
+        <p class="section-tag">INQUIRY &amp; RESERVATION</p>
         <h2 class="section-title">CONTACT · 行程諮詢與聯絡</h2>
         <p class="section-desc">選擇你心儀的五天四夜同款方案或填寫合作網紅折扣碼，留下聯絡方式即可預約專屬行程顧問說明。</p>
       </div>
 
       <div class="contact-layout">
-        <!-- 左側品牌資訊 -->
         <div class="contact-info-box">
           <div>
             <div class="contact-brand">IDOL ROUTE.</div>
@@ -1216,7 +1378,6 @@
           </div>
         </div>
 
-        <!-- 右側互動諮詢表單 -->
         <form class="inquiry-form" onsubmit="submitInquiry(event)">
           <div class="form-row">
             <div class="form-group">
@@ -1262,6 +1423,34 @@
 
   <!-- 互動功能腳本 -->
   <script>
+    const itineraryData = {
+      1: {
+        title: 'DAY 1｜抵達首爾・聖水洞美學咖啡巡禮',
+        desc: '專車接機前往飯店辦理入住，午後走訪聖水洞紅磚手沖咖啡空間與熱門街區打卡，晚間享用同款韓式料理並適應首爾步調。',
+        note: '包含服務：專車接送・隨行翻譯・旅遊保險・精選住宿'
+      },
+      2: {
+        title: 'DAY 2｜經紀公司街區・漢南洞專輯與周邊選物',
+        desc: '上午走訪娛樂經紀公司周邊街區與盤浦漢江取景地，下午前往漢南洞黑膠與 K-POP 概念選物店挑選專輯與周邊，傍晚享受漢江畔氛圍。',
+        note: '包含服務：同款地點導覽・專輯周邊購物動線協助・隨行翻譯'
+      },
+      3: {
+        title: 'DAY 3｜練習生體驗或自由探索・清潭洞質感晚餐',
+        desc: 'VIP 方案享有「一日練習生體驗」（舞蹈/聲樂課程、韓系妝髮、錄音室試唱與寫真拍攝）；小資方案可自由探索或參加加購活動，晚間於清潭洞享用同款美食。',
+        note: '方案差異：一日練習生體驗為 VIP IDOL（NT$24,900）專屬包含項目'
+      },
+      4: {
+        title: 'DAY 4｜延南洞甜點時光・乙支路老字號同款美食',
+        desc: '上午造訪延南洞庭園烘焙坊品嚐偶像同款甜點，午後前往乙支路復古排骨湯名店與質感選物店，全程免自行查交通與點餐。',
+        note: '包含服務：專車交通接駁・餐廳訂位與點餐翻譯・旅遊保險'
+      },
+      5: {
+        title: 'DAY 5｜最後採買・帶著同款回憶返回台灣',
+        desc: '上午安排最後補貨與行李整理，由專車送往機場辦理登機手續，結束五天四夜「跟著 idol 遊世界」的專屬旅程。',
+        note: '包含服務：機場專車接送・隨行協助・全程旅遊保險保障'
+      }
+    };
+
     function toggleMenu() {
       const nav = document.getElementById('navLinks');
       nav.classList.toggle('open');
@@ -1285,6 +1474,25 @@
           card.classList.add('hidden');
         }
       });
+    }
+
+    function toggleDetail(panelId, btnElement) {
+      const panel = document.getElementById(panelId);
+      const isOpen = panel.classList.toggle('open');
+      btnElement.textContent = isOpen ? '收合 DETAIL －' : '詳情 DETAIL +';
+    }
+
+    function switchDay(dayNum, btnElement) {
+      const dayButtons = document.querySelectorAll('.day-btn');
+      dayButtons.forEach(btn => btn.classList.remove('active'));
+      btnElement.classList.add('active');
+
+      const info = itineraryData[dayNum];
+      if (info) {
+        document.getElementById('dayTitle').textContent = info.title;
+        document.getElementById('dayDesc').textContent = info.desc;
+        document.getElementById('dayNote').textContent = info.note;
+      }
     }
 
     function applyPromo() {
@@ -1314,6 +1522,27 @@
       const promoText = promo ? `（已登記折扣碼：${promo}，享 95 折試算）` : '';
       feedback.textContent = `感謝 ${name}！已收到你的「${plan}」諮詢紀錄${promoText}。此為課程專題互動示範，實際問卷可搭配 Google Forms 收集。`;
     }
+
+    // 捲動時自動更新頂部導覽列高亮
+    window.addEventListener('scroll', () => {
+      const sections = document.querySelectorAll('section[id]');
+      const navItems = document.querySelectorAll('.nav-item');
+      let currentId = 'home';
+
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 160;
+        if (window.scrollY >= top) {
+          currentId = sec.getAttribute('id');
+        }
+      });
+
+      navItems.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${currentId}`) {
+          link.classList.add('active');
+        }
+      });
+    });
   </script>
 
 </body>
