@@ -1380,35 +1380,38 @@
           </div>
         </div>
 
-        <form class="inquiry-form" onsubmit="submitInquiry(event)">
+<form class="inquiry-form" action="https://api.web3forms.com/submit" method="POST" onsubmit="submitInquiry(event)">
+          <input type="hidden" name="access_key" value="89a0fbee-1555-4608-a5ff-859b769f1a88">
+          <input type="hidden" name="subject" value="IDOL ROUTE. 網站行程諮詢通知">
+
           <div class="form-row">
             <div class="form-group">
               <label for="userName">您的稱呼 / NAME *</label>
-              <input type="text" id="userName" class="form-control" placeholder="例如：林小姐" required>
+              <input type="text" id="userName" name="name" class="form-control" placeholder="例如：林小姐" required>
             </div>
             <div class="form-group">
               <label for="userContact">聯絡信箱或 IG / EMAIL OR IG *</label>
-              <input type="text" id="userContact" class="form-control" placeholder="例如：@idolroute_fan" required>
+              <input type="text" id="userContact" name="contact" class="form-control" placeholder="例如：@idolroute_fan" required>
             </div>
           </div>
 
           <div class="form-row">
             <div class="form-group">
               <label for="planSelect">偏好套餐 / PACKAGE</label>
-              <select id="planSelect" class="form-control">
+              <select id="planSelect" name="package" class="form-control">
                 <option value="小資族追星套餐 (NT$15,900)">小資族追星套餐（NT$15,900）</option>
                 <option value="超豪華追星套餐 (NT$24,900)">超豪華追星套餐（NT$24,900）</option>
               </select>
             </div>
             <div class="form-group">
               <label for="formPromo">網紅折扣碼 / PROMO CODE (95折)</label>
-              <input type="text" id="formPromo" class="form-control" placeholder="選填，例如：IDOL95">
+              <input type="text" id="formPromo" name="promo_code" class="form-control" placeholder="選填，例如：IDOL95">
             </div>
           </div>
 
           <div class="form-group">
             <label for="userMessage">想造訪的韓國城市、地點類型或疑問 / MESSAGE</label>
-            <textarea id="userMessage" class="form-control" placeholder="例如：想了解首爾與釜山/江陵同款路線、成團日期或一日練習生體驗細節..."></textarea>
+            <textarea id="userMessage" name="message" class="form-control" placeholder="例如：想了解首爾與釜山/江陵同款路線、成團日期或一日練習生體驗細節..."></textarea>
           </div>
 
           <button type="submit" class="cta-btn">送出諮詢申請 SEND</button>
@@ -1513,18 +1516,34 @@
         statusEl.textContent = '請輸入合作網紅折扣碼（例如：IDOL95）以試算 95 折優惠。';
       }
     }
-
-    function submitInquiry(event) {
+async function submitInquiry(event) {
       event.preventDefault();
+      const form = event.target;
+      const feedback = document.getElementById('formFeedback');
       const name = document.getElementById('userName').value.trim();
       const plan = document.getElementById('planSelect').value;
       const promo = document.getElementById('formPromo').value.trim().toUpperCase();
-      const feedback = document.getElementById('formFeedback');
 
-      const promoText = promo ? `（已登記折扣碼：${promo}，享 95 折試算）` : '';
-      feedback.textContent = `感謝 ${name}！已收到你的「${plan}」諮詢紀錄${promoText}。此為課程專題互動示範，實際問卷可搭配 Google Forms 收集。`;
+      feedback.textContent = '資料傳送中，請稍候...';
+
+      try {
+        const response = await fetch(form.action, {
+          method: form.method,
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+          const promoText = promo ? `（已登記折扣碼：${promo}，享 95 折試算）` : '';
+          feedback.textContent = `感謝 ${name}！已收到你的「${plan}」諮詢紀錄${promoText}。`;
+          form.reset();
+        } else {
+          feedback.textContent = '送出時發生問題，請稍後再試或改用 Google 表單填寫。';
+        }
+      } catch (error) {
+        feedback.textContent = '網路連線異常，請稍後再試或改用 Google 表單填寫。';
+      }
     }
-
     // 捲動時自動更新頂部導覽列高亮
     window.addEventListener('scroll', () => {
       const sections = document.querySelectorAll('section[id]');
