@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>IDOL ROUTE | Your Seoul Story</title>
+
+  <style>
+
+    * {
+
+      box-sizing: border-box;
+
+      margin: 0;
+
+      padding: 0;
+
+    }
+
+    body {
+
+      font-family: Arial, sans-serif;
+
+      background: #f7f4ef;
+
+      color: #292723;
+
+    }
+
+    header {
+
+      padding: 24px 8%;
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      background: #f7f4ef;
+
+    }
+
+    .logo {
+
+      font-size: 25px;
+
+      font-weight: bold;
+
+      letter-spacing: 3px;
+
+    }
+
+    nav a {
+
+      color: #292723;
+
+      text-decoration: none;
+
+      margin-left: 20px;
+
+      font-size: 13px;
+
+    }
+
+    .hero {
+
+      min-height: 580px;
+
+      padding: 100px 8%;
+
+      display: flex;
+
+      align-items: center;
+
+      background:
+
+        linear-gradient(90deg,
+
+          rgba(0,0,0,.65),
+
+          rgba(0,0,0,.05)),
+
+        url("https://images.unsplash.com/photo-1538485399081-7191377e8241?w=1800")
+
+        center/cover;
+
+      color: white;
+
+    }
+
+    .hero-content {
+
+      max-width: 600px;
+
+    }
+
+    .eyebrow {
+
+      letter-spacing: 4px;
+
+      font-size: 12px;
+
+      margin-bottom: 25px;
+
+    }
+
+    h1 {
+
+      font-size: clamp(42px, 8vw, 76px);
+
+      letter-spacing: 3px;
+
+      margin-bottom: 20px;
+
+    }
+
+    .hero p {
+
+      line-height: 1.9;
+
+      margin-bottom: 32px;
+
+    }
+
+    .btn {
+
+      display: inline-block;
+
+      padding: 15px 28px;
+
+      background: #d5bd99;
+
+      color: #292723;
+
+      text-decoration: none;
+
+      letter-spacing: 1px;
+
+    }
+
+    section {
+
+      padding: 85px 8%;
+
+    }
+
+    .section-title {
+
+      font-size: 30px;
+
+      margin-bottom: 15px;
+
+      letter-spacing: 2px;
+
+    }
+
+    .intro {
+
+      color: #777;
+
+      line-height: 1.8;
+
+      margin-bottom: 35px;
+
+    }
+
+    .cards {
+
+      display: grid;
+
+      grid-template-columns: repeat(2, 1fr);
+
+      gap: 24px;
+
+    }
+
+    .card {
+
+      background: white;
+
+      padding: 30px;
+
+      border: 1px solid #e8e1d7;
+
+    }
+
+    .card h3 {
+
+      margin-bottom: 15px;
+
+      letter-spacing: 2px;
+
+    }
+
+    .card p {
+
+      color: #777;
+
+      line-height: 1.8;
+
+    }
+
+    footer {
+
+      padding: 35px;
+
+      text-align: center;
+
+      background: #292723;
+
+      color: white;
+
+      font-size: 12px;
+
+      letter-spacing: 2px;
+
+    }
+
+    @media (max-width: 650px) {
+
+      header {
+
+        padding: 20px;
+
+      }
+
+      nav a {
+
+        margin-left: 8px;
+
+        font-size: 10px;
+
+      }
+
+      .hero {
+
+        min-height: 500px;
+
+        padding: 65px 25px;
+
+      }
+
+      section {
+
+        padding: 60px 25px;
+
+      }
+
+      .cards {
+
+        grid-template-columns: 1fr;
+
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <header>
+
+    <div class="logo">IDOL ROUTE.</div>
+
+    <nav>
+
+      <a href="#home">HOME</a>
+
+      <a href="#about">ABOUT</a>
+
+      <a href="#plans">PLANS</a>
+
+    </nav>
+
+  </header>
+
+  <main>
+
+    <div class="hero" id="home">
+
+      <div class="hero-content">
+
+        <div class="eyebrow">KOREAN IDOL TRAVEL AGENCY</div>
+
+        <h1>YOUR SEOUL.<br>YOUR STORY.</h1>
+
+        <p>
+
+          Follow your idol's footsteps.<br>
+
+          Discover Seoul in your own way.
+
+        </p>
+
+        <a href="#plans" class="btn">EXPLORE OUR TRIPS →</a>
+
+      </div>
+
+    </div>
+
+    <section id="about">
+
+      <h2 class="section-title">BEYOND THE ORDINARY.</h2>
+
+      <p class="intro">
+
+        不只是旅行，而是走進韓國明星曾經到訪的咖啡廳、
+
+        餐廳與景點，創造屬於自己的追星回憶。
+
+      </p>
+
+    </section>
+
+    <section id="plans">
+
+      <h2 class="section-title">CHOOSE YOUR JOURNEY.</h2>
+
+      <p class="intro">Find the perfect Seoul experience for you.</p>
+
+      <div class="cards">
+
+        <div class="card">
+
+          <h3>BUDGET IDOL</h3>
+
+          <p>小資追星旅行</p>
+
+          <p>明星同款咖啡廳、餐廳與景點巡禮。</p>
+
+          <p>NT$12,900 起</p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>VIP IDOL</h3>
+
+          <p>超豪華尊榮旅行</p>
+
+          <p>專車接送、一日練習生體驗與高級住宿。</p>
+
+          <p>NT$39,900 起</p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+
+    IDOL ROUTE. — MAKE YOUR SEOUL MEMORY.
+
+  </footer>
+
+</body>
+
+</html>
