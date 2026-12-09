@@ -1,369 +1,252 @@
 <!DOCTYPE html>
-
 <html lang="zh-Hant">
-
 <head>
-
   <meta charset="UTF-8">
-
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>IDOL ROUTE | Your Seoul Story</title>
-
+  <title>IDOL ROUTE. | Your Idol. Your Seoul. Your Story.</title>
+  <!-- 引入時尚雜誌感英文字體與簡潔中文字體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+  
   <style>
+    /* 品牌色彩變數定義 */
+    :root {
+      --bg-cream: #FAF8F5;
+      --text-black: #181818;
+      --text-muted: #5A5753;
+      --champagne-gold: #B89B6A;
+      --border-light: #E6E1D8;
+    }
 
     * {
-
-      box-sizing: border-box;
-
       margin: 0;
-
       padding: 0;
-
+      box-sizing: border-box;
     }
 
     body {
-
-      font-family: Arial, sans-serif;
-
-      background: #f7f4ef;
-
-      color: #292723;
-
+      background-color: var(--bg-cream);
+      color: var(--text-black);
+      font-family: 'Montserrat', 'Noto Sans TC', sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
+    /* 頂部極簡導覽列 */
     header {
-
-      padding: 24px 8%;
-
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 24px 6%;
       display: flex;
-
       justify-content: space-between;
-
       align-items: center;
-
-      background: #f7f4ef;
-
+      background-color: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+      z-index: 1000;
     }
 
-    .logo {
-
-      font-size: 25px;
-
-      font-weight: bold;
-
-      letter-spacing: 3px;
-
-    }
-
-    nav a {
-
-      color: #292723;
-
+    .brand-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--text-black);
       text-decoration: none;
-
-      margin-left: 20px;
-
-      font-size: 13px;
-
     }
 
-    .hero {
-
-      min-height: 580px;
-
-      padding: 100px 8%;
-
+    .nav-links {
       display: flex;
-
-      align-items: center;
-
-      background:
-
-        linear-gradient(90deg,
-
-          rgba(0,0,0,.65),
-
-          rgba(0,0,0,.05)),
-
-        url("https://images.unsplash.com/photo-1538485399081-7191377e8241?w=1800")
-
-        center/cover;
-
-      color: white;
-
+      gap: 32px;
+      list-style: none;
     }
 
-    .hero-content {
-
-      max-width: 600px;
-
-    }
-
-    .eyebrow {
-
-      letter-spacing: 4px;
-
-      font-size: 12px;
-
-      margin-bottom: 25px;
-
-    }
-
-    h1 {
-
-      font-size: clamp(42px, 8vw, 76px);
-
-      letter-spacing: 3px;
-
-      margin-bottom: 20px;
-
-    }
-
-    .hero p {
-
-      line-height: 1.9;
-
-      margin-bottom: 32px;
-
-    }
-
-    .btn {
-
-      display: inline-block;
-
-      padding: 15px 28px;
-
-      background: #d5bd99;
-
-      color: #292723;
-
+    .nav-links a {
       text-decoration: none;
-
-      letter-spacing: 1px;
-
+      color: var(--text-black);
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: color 0.3s ease;
     }
 
-    section {
-
-      padding: 85px 8%;
-
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--champagne-gold);
     }
 
-    .section-title {
-
-      font-size: 30px;
-
-      margin-bottom: 15px;
-
-      letter-spacing: 2px;
-
+    /* 手機與平板漢堡選單按鈕 */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      color: var(--text-black);
+      cursor: pointer;
     }
 
-    .intro {
-
-      color: #777;
-
-      line-height: 1.8;
-
-      margin-bottom: 35px;
-
-    }
-
-    .cards {
-
-      display: grid;
-
-      grid-template-columns: repeat(2, 1fr);
-
-      gap: 24px;
-
-    }
-
-    .card {
-
-      background: white;
-
-      padding: 30px;
-
-      border: 1px solid #e8e1d7;
-
-    }
-
-    .card h3 {
-
-      margin-bottom: 15px;
-
-      letter-spacing: 2px;
-
-    }
-
-    .card p {
-
-      color: #777;
-
-      line-height: 1.8;
-
-    }
-
-    footer {
-
-      padding: 35px;
-
+    /* 首頁封面主視覺區塊 */
+    .hero {
+      min-height: 100vh;
+      padding: 130px 6% 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
       text-align: center;
-
-      background: #292723;
-
-      color: white;
-
-      font-size: 12px;
-
-      letter-spacing: 2px;
-
     }
 
-    @media (max-width: 650px) {
-
-      header {
-
-        padding: 20px;
-
-      }
-
-      nav a {
-
-        margin-left: 8px;
-
-        font-size: 10px;
-
-      }
-
-      .hero {
-
-        min-height: 500px;
-
-        padding: 65px 25px;
-
-      }
-
-      section {
-
-        padding: 60px 25px;
-
-      }
-
-      .cards {
-
-        grid-template-columns: 1fr;
-
-      }
-
+    .hero-tag {
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      color: var(--champagne-gold);
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      font-weight: 500;
     }
 
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 5.5vw, 4.4rem);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+      color: var(--text-black);
+      max-width: 820px;
+      margin-bottom: 20px;
+    }
+
+    .hero-subtitle {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 36px;
+    }
+
+    /* 探索行程按鈕 */
+    .cta-btn {
+      display: inline-block;
+      padding: 15px 40px;
+      background-color: var(--text-black);
+      color: var(--bg-cream);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      border: 1px solid var(--text-black);
+      transition: all 0.35s ease;
+      margin-bottom: 52px;
+    }
+
+    .cta-btn:hover {
+      background-color: transparent;
+      color: var(--text-black);
+    }
+
+    /* 韓系質感主視覺圖片框 */
+    .hero-image-wrapper {
+      width: 100%;
+      max-width: 1120px;
+      height: 52vh;
+      min-height: 320px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: contrast(0.96) brightness(0.97);
+    }
+
+    /* 頁尾極簡版權聲明 */
+    footer {
+      text-align: center;
+      padding: 28px 6%;
+      border-top: 1px solid var(--border-light);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+    }
+
+    /* 平板與手機版面調整 */
+    @media (max-width: 860px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--bg-cream);
+        flex-direction: column;
+        align-items: center;
+        padding: 28px 0;
+        gap: 22px;
+        border-bottom: 1px solid var(--border-light);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .hero-image-wrapper {
+        height: 40vh;
+      }
+    }
   </style>
-
 </head>
-
 <body>
 
+  <!-- 頂部導覽列 -->
   <header>
-
-    <div class="logo">IDOL ROUTE.</div>
-
-    <nav>
-
-      <a href="#home">HOME</a>
-
-      <a href="#about">ABOUT</a>
-
-      <a href="#plans">PLANS</a>
-
-    </nav>
-
+    <a href="index.html" class="brand-logo">IDOL ROUTE.</a>
+    <button class="menu-toggle" aria-label="開啟選單" onclick="toggleMenu()">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active">HOME</a></li>
+      <li><a href="#star-map">STAR MAP</a></li>
+      <li><a href="#travel-plan">TRAVEL PLAN</a></li>
+      <li><a href="#experience">EXPERIENCE</a></li>
+      <li><a href="#contact">CONTACT</a></li>
+    </ul>
   </header>
 
-  <main>
+  <!-- 首頁主視覺封面 -->
+  <main class="hero">
+    <p class="hero-tag">SEOUL CURATED TRAVEL AGENCY</p>
+    <h1 class="hero-title">Your Idol. Your Seoul. Your Story.</h1>
+    <p class="hero-subtitle">跟著 idol 遊世界 — 專為追星族規劃的五天四夜首爾同款旅程</p>
+    <a href="#travel-plan" class="cta-btn">探索行程 EXPLORE</a>
 
-    <div class="hero" id="home">
-
-      <div class="hero-content">
-
-        <div class="eyebrow">KOREAN IDOL TRAVEL AGENCY</div>
-
-        <h1>YOUR SEOUL.<br>YOUR STORY.</h1>
-
-        <p>
-
-          Follow your idol's footsteps.<br>
-
-          Discover Seoul in your own way.
-
-        </p>
-
-        <a href="#plans" class="btn">EXPLORE OUR TRIPS →</a>
-
-      </div>
-
+    <div class="hero-image-wrapper">
+      <!-- 首爾現代美學建築氛圍攝影 (Unsplash 免費商用授權圖庫) -->
+      <img src="https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=1600&q=85" alt="首爾城市景觀與現代旅行美學">
     </div>
-
-    <section id="about">
-
-      <h2 class="section-title">BEYOND THE ORDINARY.</h2>
-
-      <p class="intro">
-
-        不只是旅行，而是走進韓國明星曾經到訪的咖啡廳、
-
-        餐廳與景點，創造屬於自己的追星回憶。
-
-      </p>
-
-    </section>
-
-    <section id="plans">
-
-      <h2 class="section-title">CHOOSE YOUR JOURNEY.</h2>
-
-      <p class="intro">Find the perfect Seoul experience for you.</p>
-
-      <div class="cards">
-
-        <div class="card">
-
-          <h3>BUDGET IDOL</h3>
-
-          <p>小資追星旅行</p>
-
-          <p>明星同款咖啡廳、餐廳與景點巡禮。</p>
-
-          <p>NT$12,900 起</p>
-
-        </div>
-
-        <div class="card">
-
-          <h3>VIP IDOL</h3>
-
-          <p>超豪華尊榮旅行</p>
-
-          <p>專車接送、一日練習生體驗與高級住宿。</p>
-
-          <p>NT$39,900 起</p>
-
-        </div>
-
-      </div>
-
-    </section>
-
   </main>
 
+  <!-- 極簡頁尾 -->
   <footer>
-
-    IDOL ROUTE. — MAKE YOUR SEOUL MEMORY.
-
+    <p>© 2026 IDOL ROUTE. All Rights Reserved. | 大學行銷管理課程專題網站</p>
   </footer>
 
-</body>
+  <!-- 手機版選單展開控制 -->
+  <script>
+    function toggleMenu() {
+      const nav = document.getElementById('navLinks');
+      nav.classList.toggle('open');
+    }
+  </script>
 
+</body>
 </html>
