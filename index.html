@@ -14,6 +14,7 @@
     :root {
       --bg-cream: #FAF8F5;
       --bg-card: #F4F1EB;
+      --bg-vip: #F1ECE2;
       --text-black: #181818;
       --text-muted: #6E6A63;
       --champagne-gold: #B89B6A;
@@ -129,7 +130,7 @@
       font-size: 0.9rem;
       font-weight: 300;
       color: var(--text-muted);
-      max-width: 580px;
+      max-width: 620px;
       margin: 0 auto;
       letter-spacing: 0.06em;
     }
@@ -244,7 +245,6 @@
       border-top: 1px solid var(--border-light);
     }
 
-    /* 分類篩選按鈕列 */
     .filter-tabs {
       display: flex;
       justify-content: center;
@@ -272,7 +272,6 @@
       background-color: var(--bg-card);
     }
 
-    /* 地點卡片網格 */
     .spot-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -359,9 +358,228 @@
     }
 
     .disclaimer-note {
-      margin-top: 48px;
+      margin-top: 44px;
       text-align: center;
       font-size: 0.74rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* ================= 3. TRAVEL PLAN 五天四夜方案比較 ================= */
+    .plan-section {
+      border-top: 1px solid var(--border-light);
+      background-color: var(--bg-card);
+    }
+
+    /* 網紅折扣碼 95 折互動列 */
+    .promo-bar {
+      max-width: 680px;
+      margin: 0 auto 48px;
+      padding: 20px 26px;
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .promo-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      color: var(--text-black);
+    }
+
+    .promo-label span {
+      color: var(--champagne-gold);
+      font-weight: 500;
+    }
+
+    .promo-controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .promo-input {
+      padding: 9px 14px;
+      border: 1px solid var(--border-light);
+      background-color: #FFFFFF;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      color: var(--text-black);
+      width: 150px;
+      text-transform: uppercase;
+    }
+
+    .promo-btn {
+      padding: 9px 18px;
+      background-color: var(--text-black);
+      color: var(--bg-cream);
+      border: 1px solid var(--text-black);
+      font-family: 'Montserrat', 'Noto Sans TC', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .promo-btn:hover {
+      background-color: transparent;
+      color: var(--text-black);
+    }
+
+    .promo-status {
+      width: 100%;
+      font-size: 0.74rem;
+      color: var(--champagne-gold);
+      letter-spacing: 0.06em;
+      min-height: 18px;
+    }
+
+    /* 雙方案卡片網格 */
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 36px;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .plan-card {
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-light);
+      padding: 44px 38px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .plan-card.vip {
+      background-color: var(--bg-vip);
+      border-color: var(--champagne-gold);
+    }
+
+    .plan-badge {
+      font-size: 0.68rem;
+      letter-spacing: 0.24em;
+      color: var(--champagne-gold);
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .plan-name {
+      font-family: 'Cormorant Garamond', 'Noto Sans TC', serif;
+      font-size: 1.85rem;
+      font-weight: 500;
+      color: var(--text-black);
+      margin-bottom: 6px;
+    }
+
+    .plan-subtitle {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      letter-spacing: 0.06em;
+    }
+
+    .plan-price-box {
+      padding-bottom: 22px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .plan-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: var(--text-black);
+      letter-spacing: 0.02em;
+    }
+
+    .plan-price-note {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-left: 6px;
+    }
+
+    .plan-discounted {
+      display: none;
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: var(--champagne-gold);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+
+    .plan-discounted.active {
+      display: block;
+    }
+
+    .plan-group-size {
+      font-size: 0.78rem;
+      color: var(--text-black);
+      letter-spacing: 0.08em;
+      margin-bottom: 20px;
+    }
+
+    .plan-features {
+      list-style: none;
+      margin-bottom: 34px;
+      flex: 1;
+    }
+
+    .plan-features li {
+      font-size: 0.84rem;
+      color: var(--text-black);
+      padding: 9px 0;
+      border-bottom: 1px dashed var(--border-light);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .plan-features li.excluded {
+      color: var(--text-muted);
+      opacity: 0.75;
+    }
+
+    .plan-btn {
+      display: block;
+      text-align: center;
+      padding: 13px 24px;
+      border: 1px solid var(--text-black);
+      color: var(--text-black);
+      text-decoration: none;
+      font-size: 0.74rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transition: all 0.35s ease;
+    }
+
+    .plan-card.vip .plan-btn {
+      background-color: var(--text-black);
+      color: var(--bg-cream);
+    }
+
+    .plan-card.vip .plan-btn:hover {
+      background-color: transparent;
+      color: var(--text-black);
+    }
+
+    .plan-card:not(.vip) .plan-btn:hover {
+      background-color: var(--text-black);
+      color: var(--bg-cream);
+    }
+
+    .sim-price-note {
+      max-width: 1040px;
+      margin: 28px auto 0;
+      text-align: center;
+      font-size: 0.73rem;
       color: var(--text-muted);
       letter-spacing: 0.06em;
     }
@@ -381,6 +599,10 @@
       .spot-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 28px;
+      }
+
+      .plan-grid {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -425,6 +647,10 @@
     @media (max-width: 620px) {
       .spot-grid {
         grid-template-columns: 1fr;
+      }
+
+      .plan-card {
+        padding: 34px 24px;
       }
     }
   </style>
@@ -471,7 +697,6 @@
         <p class="section-desc">精選韓星日常造訪的質感咖啡廳、私房韓食餐廳、MV 取景街區與專輯選物空間，由專車與隨行翻譯帶領深入探索。</p>
       </div>
 
-      <!-- 互動分類篩選列 -->
       <div class="filter-tabs">
         <button class="filter-btn active" onclick="filterSpots('all', this)">ALL 全部精選</button>
         <button class="filter-btn" onclick="filterSpots('cafe', this)">CAFE 質感咖啡廳</button>
@@ -479,9 +704,7 @@
         <button class="filter-btn" onclick="filterSpots('spot', this)">SPOT 景點與周邊店</button>
       </div>
 
-      <!-- 6 個精選地點卡片 -->
       <div class="spot-grid">
-        <!-- 地點 1 -->
         <article class="spot-card" data-category="cafe">
           <div class="spot-img">
             <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80" alt="聖水洞工業美學咖啡廳">
@@ -497,7 +720,6 @@
           </div>
         </article>
 
-        <!-- 地點 2 -->
         <article class="spot-card" data-category="dining">
           <div class="spot-img">
             <img src="https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=900&q=80" alt="清潭洞深夜韓式烤肉">
@@ -513,7 +735,6 @@
           </div>
         </article>
 
-        <!-- 地點 3 -->
         <article class="spot-card" data-category="spot">
           <div class="spot-img">
             <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80" alt="K-POP 專輯與黑膠選物空間">
@@ -529,7 +750,6 @@
           </div>
         </article>
 
-        <!-- 地點 4 -->
         <article class="spot-card" data-category="cafe">
           <div class="spot-img">
             <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80" alt="延南洞法式甜點與早午餐">
@@ -545,7 +765,6 @@
           </div>
         </article>
 
-        <!-- 地點 5 -->
         <article class="spot-card" data-category="dining">
           <div class="spot-img">
             <img src="https://images.unsplash.com/photo-1580651315530-69c8e0026377?auto=format&fit=crop&w=900&q=80" alt="明洞與乙支路傳統韓式料理">
@@ -561,7 +780,6 @@
           </div>
         </article>
 
-        <!-- 地點 6 -->
         <article class="spot-card" data-category="spot">
           <div class="spot-img">
             <img src="https://images.unsplash.com/photo-1548115184-bc6544d06a58?auto=format&fit=crop&w=900&q=80" alt="漢江公園與夜景取景地">
@@ -582,12 +800,86 @@
     </div>
   </section>
 
+  <!-- 3. TRAVEL PLAN 兩種五天四夜旅行方案 -->
+  <section id="travel-plan" class="plan-section">
+    <div class="section-container">
+      <div class="section-header">
+        <p class="section-tag">5 DAYS 4 NIGHTS PACKAGES</p>
+        <h2 class="section-title">TRAVEL PLAN · 旅行方案選擇</h2>
+        <p class="section-desc">專為喜歡追星也熱愛旅行的你設計，省去繁瑣交通與語言障礙，一次打包住宿、交通、翻譯、保險與明星同款行程。</p>
+      </div>
+
+      <!-- 網紅折扣碼 95 折試算列 -->
+      <div class="promo-bar">
+        <div class="promo-label">合作網紅專屬折扣碼：輸入 <span>IDOL95</span> 享 <span>95 折</span>優惠</div>
+        <div class="promo-controls">
+          <input type="text" id="promoInput" class="promo-input" placeholder="輸入折扣碼" aria-label="輸入合作網紅折扣碼">
+          <button type="button" class="promo-btn" onclick="applyPromo()">套用優惠</button>
+        </div>
+        <div id="promoStatus" class="promo-status"></div>
+      </div>
+
+      <!-- 雙方案對照卡片 -->
+      <div class="plan-grid">
+        <!-- 方案 A：BUDGET IDOL -->
+        <article class="plan-card">
+          <p class="plan-badge">ESSENTIAL EDITION</p>
+          <h3 class="plan-name">BUDGET IDOL｜小資族追星套裝</h3>
+          <p class="plan-subtitle">高 CP 值入門首選・輕鬆踏出同款第一步</p>
+
+          <div class="plan-price-box">
+            <span class="plan-price">NT$15,900</span>
+            <span class="plan-price-note">/ 人（五天四夜）</span>
+            <div id="budgetDiscountText" class="plan-discounted">網紅 95 折優惠價：NT$15,105 / 人（現省 NT$795）</div>
+          </div>
+
+          <p class="plan-group-size">成團門檻：<strong>20 人成團</strong></p>
+
+          <ul class="plan-features">
+            <li>✓ 五天四夜精選住宿與團體交通接駁</li>
+            <li>✓ 旅遊保險與隨行中韓翻譯協助</li>
+            <li>✓ 明星同款咖啡廳、餐廳、景點及周邊店體驗</li>
+            <li class="excluded">－ 不包含一日練習生體驗等高門檻特殊活動</li>
+          </ul>
+
+          <a href="#contact" class="plan-btn">預約諮詢小資方案</a>
+        </article>
+
+        <!-- 方案 B：VIP IDOL -->
+        <article class="plan-card vip">
+          <p class="plan-badge">SIGNATURE EDITION</p>
+          <h3 class="plan-name">VIP IDOL｜超豪華追星套裝</h3>
+          <p class="plan-subtitle">小團尊榮體驗・深入感受練習生與精品氛圍</p>
+
+          <div class="plan-price-box">
+            <span class="plan-price">NT$24,900</span>
+            <span class="plan-price-note">/ 人（五天四夜）</span>
+            <div id="vipDiscountText" class="plan-discounted">網紅 95 折優惠價：NT$23,655 / 人（現省 NT$1,245）</div>
+          </div>
+
+          <p class="plan-group-size">成團門檻：<strong>5–10 人小團成團</strong></p>
+
+          <ul class="plan-features">
+            <li>✓ 可平躺的大空間獨立座位交通工具</li>
+            <li>✓ 升級四星級以上質感住宿與高品質旅遊環境</li>
+            <li>✓ 包含<strong>一日練習生體驗</strong>與專屬導覽安排</li>
+            <li>✓ 含完整住宿、交通、旅遊保險與翻譯服務</li>
+          </ul>
+
+          <a href="#contact" class="plan-btn">預約諮詢超豪華方案</a>
+        </article>
+      </div>
+
+      <p class="sim-price-note">※ 以上價格為大學行銷管理課程作業之模擬報價，非真實旅行社正式收費標準；合作網紅折扣碼享有 95 折優惠。</p>
+    </div>
+  </section>
+
   <!-- 極簡頁尾 -->
   <footer>
     <p>© 2026 IDOL ROUTE. All Rights Reserved. | 大學行銷管理課程專題網站</p>
   </footer>
 
-  <!-- 互動功能腳本：手機選單 & 明星同款地點分類篩選 -->
+  <!-- 互動功能腳本 -->
   <script>
     function toggleMenu() {
       const nav = document.getElementById('navLinks');
@@ -600,12 +892,10 @@
     }
 
     function filterSpots(category, btnElement) {
-      // 更新按鈕 active 樣式
       const buttons = document.querySelectorAll('.filter-btn');
       buttons.forEach(btn => btn.classList.remove('active'));
       btnElement.classList.add('active');
 
-      // 篩選卡片顯示
       const cards = document.querySelectorAll('.spot-card');
       cards.forEach(card => {
         if (category === 'all' || card.dataset.category === category) {
@@ -614,6 +904,24 @@
           card.classList.add('hidden');
         }
       });
+    }
+
+    function applyPromo() {
+      const input = document.getElementById('promoInput').value.trim().toUpperCase();
+      const statusEl = document.getElementById('promoStatus');
+      const budgetDisc = document.getElementById('budgetDiscountText');
+      const vipDisc = document.getElementById('vipDiscountText');
+
+      // 接受任何合作網紅折扣碼格式（非空白且長度 >= 3），或直接輸入 IDOL95
+      if (input.length >= 3) {
+        budgetDisc.classList.add('active');
+        vipDisc.classList.add('active');
+        statusEl.textContent = `已套用折扣碼「${input}」：雙方案皆享 95 折優惠！`;
+      } else {
+        budgetDisc.classList.remove('active');
+        vipDisc.classList.remove('active');
+        statusEl.textContent = '請輸入合作網紅折扣碼（例如：IDOL95）以試算 95 折優惠。';
+      }
     }
   </script>
 
