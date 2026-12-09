@@ -13,6 +13,7 @@
     /* 品牌色彩變數定義 */
     :root {
       --bg-cream: #FAF8F5;
+      --bg-card: #F4F1EB;
       --text-black: #181818;
       --text-muted: #6E6A63;
       --champagne-gold: #B89B6A;
@@ -23,6 +24,10 @@
       margin: 0;
       padding: 0;
       box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -43,7 +48,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background-color: rgba(250, 248, 245, 0.9);
+      background-color: rgba(250, 248, 245, 0.92);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-light);
@@ -90,7 +95,46 @@
       cursor: pointer;
     }
 
-    /* 首頁封面主視覺區塊 */
+    /* 共用區塊標題樣式 */
+    .section-container {
+      padding: 110px 7%;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 54px;
+    }
+
+    .section-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.28em;
+      color: var(--champagne-gold);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      color: var(--text-black);
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      max-width: 580px;
+      margin: 0 auto;
+      letter-spacing: 0.06em;
+    }
+
+    /* ================= 1. 首頁主視覺封面 ================= */
     .hero {
       min-height: 100vh;
       padding: 155px 7% 80px;
@@ -134,7 +178,6 @@
       margin-bottom: 42px;
     }
 
-    /* 安靜高級感細框按鈕 */
     .cta-btn {
       display: inline-block;
       padding: 14px 44px;
@@ -154,7 +197,6 @@
       color: var(--bg-cream);
     }
 
-    /* 雜誌風垂直細線分隔 */
     .editorial-line {
       width: 1px;
       height: 44px;
@@ -163,7 +205,6 @@
       opacity: 0.75;
     }
 
-    /* 韓系質感主視覺圖片框 */
     .hero-image-wrapper {
       width: 100%;
       max-width: 1080px;
@@ -178,7 +219,6 @@
       height: 100%;
       object-fit: cover;
       object-position: center 45%;
-      /* 微調低飽和暖色調，與奶油白底色融合 */
       filter: sepia(8%) saturate(85%) contrast(95%) brightness(99%);
       transition: transform 1.2s ease;
     }
@@ -199,6 +239,133 @@
       text-transform: uppercase;
     }
 
+    /* ================= 2. STAR MAP 明星同款地圖 ================= */
+    .starmap-section {
+      border-top: 1px solid var(--border-light);
+    }
+
+    /* 分類篩選按鈕列 */
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 48px;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--border-light);
+      padding: 9px 24px;
+      font-family: 'Montserrat', 'Noto Sans TC', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      border-color: var(--text-black);
+      color: var(--text-black);
+      background-color: var(--bg-card);
+    }
+
+    /* 地點卡片網格 */
+    .spot-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px;
+    }
+
+    .spot-card {
+      border: 1px solid var(--border-light);
+      background-color: var(--bg-cream);
+      transition: transform 0.35s ease, border-color 0.35s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .spot-card:hover {
+      border-color: var(--champagne-gold);
+      transform: translateY(-4px);
+    }
+
+    .spot-card.hidden {
+      display: none;
+    }
+
+    .spot-img {
+      width: 100%;
+      height: 240px;
+      overflow: hidden;
+    }
+
+    .spot-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: sepia(6%) saturate(88%) contrast(96%);
+      transition: transform 0.8s ease;
+    }
+
+    .spot-card:hover .spot-img img {
+      transform: scale(1.04);
+    }
+
+    .spot-body {
+      padding: 26px 24px 30px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .spot-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.66rem;
+      letter-spacing: 0.18em;
+      color: var(--champagne-gold);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .spot-name {
+      font-family: 'Cormorant Garamond', 'Noto Sans TC', serif;
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--text-black);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .spot-desc {
+      font-size: 0.83rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .spot-tag-line {
+      padding-top: 14px;
+      border-top: 1px solid var(--border-light);
+      font-size: 0.72rem;
+      color: var(--text-black);
+      letter-spacing: 0.08em;
+    }
+
+    .disclaimer-note {
+      margin-top: 48px;
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+
     /* 頁尾極簡版權聲明 */
     footer {
       text-align: center;
@@ -210,6 +377,13 @@
     }
 
     /* 平板與手機版面調整 */
+    @media (max-width: 960px) {
+      .spot-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+      }
+    }
+
     @media (max-width: 860px) {
       .menu-toggle {
         display: block;
@@ -247,52 +421,199 @@
         text-align: center;
       }
     }
+
+    @media (max-width: 620px) {
+      .spot-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
 
   <!-- 頂部導覽列 -->
   <header>
-    <a href="index.html" class="brand-logo">IDOL ROUTE.</a>
+    <a href="#home" class="brand-logo">IDOL ROUTE.</a>
     <button class="menu-toggle" aria-label="開啟選單" onclick="toggleMenu()">☰</button>
     <ul class="nav-links" id="navLinks">
-      <li><a href="index.html" class="active">HOME</a></li>
-      <li><a href="#star-map">STAR MAP</a></li>
-      <li><a href="#travel-plan">TRAVEL PLAN</a></li>
-      <li><a href="#experience">EXPERIENCE</a></li>
-      <li><a href="#contact">CONTACT</a></li>
+      <li><a href="#home" onclick="closeMenu()">HOME</a></li>
+      <li><a href="#star-map" onclick="closeMenu()">STAR MAP</a></li>
+      <li><a href="#travel-plan" onclick="closeMenu()">TRAVEL PLAN</a></li>
+      <li><a href="#experience" onclick="closeMenu()">EXPERIENCE</a></li>
+      <li><a href="#contact" onclick="closeMenu()">CONTACT</a></li>
     </ul>
   </header>
 
-  <!-- 首頁主視覺封面 -->
-  <main class="hero">
+  <!-- 1. 首頁主視覺封面 -->
+  <section id="home" class="hero">
     <p class="hero-tag">CURATED SEOUL EXPERIENCE</p>
     <h1 class="hero-title">Your Idol. <em>Your Seoul.</em> Your Story.</h1>
     <p class="hero-subtitle">跟著 idol 遊世界 — 五天四夜首爾同款美學旅行</p>
-    <a href="#travel-plan" class="cta-btn">探索行程 EXPLORE</a>
+    <a href="#star-map" class="cta-btn">探索行程 EXPLORE</a>
 
     <div class="editorial-line"></div>
 
     <div class="hero-image-wrapper">
-      <!-- 首爾靜謐建築光影攝影 (Unsplash 免費商用授權圖庫) -->
       <img src="https://images.unsplash.com/photo-1517154421773-0529f29ea451?auto=format&fit=crop&w=1600&q=85" alt="首爾建築光影與靜謐旅行美學">
     </div>
     <div class="image-caption">
       <span>VOL. 01 — SEOUL EDITION</span>
       <span>5 DAYS 4 NIGHTS CURATED ITINERARY</span>
     </div>
-  </main>
+  </section>
+
+  <!-- 2. STAR MAP 明星同款地點精選 -->
+  <section id="star-map" class="starmap-section">
+    <div class="section-container">
+      <div class="section-header">
+        <p class="section-tag">CURATED DESTINATIONS</p>
+        <h2 class="section-title">STAR MAP · 明星同款足跡</h2>
+        <p class="section-desc">精選韓星日常造訪的質感咖啡廳、私房韓食餐廳、MV 取景街區與專輯選物空間，由專車與隨行翻譯帶領深入探索。</p>
+      </div>
+
+      <!-- 互動分類篩選列 -->
+      <div class="filter-tabs">
+        <button class="filter-btn active" onclick="filterSpots('all', this)">ALL 全部精選</button>
+        <button class="filter-btn" onclick="filterSpots('cafe', this)">CAFE 質感咖啡廳</button>
+        <button class="filter-btn" onclick="filterSpots('dining', this)">DINING 同款餐廳</button>
+        <button class="filter-btn" onclick="filterSpots('spot', this)">SPOT 景點與周邊店</button>
+      </div>
+
+      <!-- 6 個精選地點卡片 -->
+      <div class="spot-grid">
+        <!-- 地點 1 -->
+        <article class="spot-card" data-category="cafe">
+          <div class="spot-img">
+            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80" alt="聖水洞工業美學咖啡廳">
+          </div>
+          <div class="spot-body">
+            <div class="spot-meta">
+              <span>SEONGSU-DONG</span>
+              <span>CAFE</span>
+            </div>
+            <h3 class="spot-name">聖水洞紅磚手沖咖啡空間</h3>
+            <p class="spot-desc">由舊倉庫改建的極簡咖啡廳，常出現在多組人氣男團與女團成員的日常社群打卡照中，保留原始水泥肌理與大片自然採光。</p>
+            <div class="spot-tag-line">路線亮點：預約制窗口席位・手沖單品體驗</div>
+          </div>
+        </article>
+
+        <!-- 地點 2 -->
+        <article class="spot-card" data-category="dining">
+          <div class="spot-img">
+            <img src="https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=900&q=80" alt="清潭洞深夜韓式烤肉">
+          </div>
+          <div class="spot-body">
+            <div class="spot-meta">
+              <span>CHEONGDAM-DONG</span>
+              <span>DINING</span>
+            </div>
+            <h3 class="spot-name">清潭洞熟成韓牛與深夜食堂</h3>
+            <p class="spot-desc">鄰近多家娛樂經紀公司，因隱密包廂設計與頂級韓牛料理成為藝人練習後與慶功聚餐的人氣名店，牆面留有眾多親筆簽名。</p>
+            <div class="spot-tag-line">路線亮點：免排隊預訂・專人全程點餐翻譯</div>
+          </div>
+        </article>
+
+        <!-- 地點 3 -->
+        <article class="spot-card" data-category="spot">
+          <div class="spot-img">
+            <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80" alt="K-POP 專輯與黑膠選物空間">
+          </div>
+          <div class="spot-body">
+            <div class="spot-meta">
+              <span>HANNAM-DONG</span>
+              <span>ALBUM & MERCH</span>
+            </div>
+            <h3 class="spot-name">漢南洞黑膠與 K-POP 概念選物店</h3>
+            <p class="spot-desc">結合音響試聽區、限量實體專輯與設計師周邊的複合式美學空間，可一次蒐集最新回歸專輯與韓國限定官方周邊。</p>
+            <div class="spot-tag-line">路線亮點：通路特典代購協助・專屬行李載運</div>
+          </div>
+        </article>
+
+        <!-- 地點 4 -->
+        <article class="spot-card" data-category="cafe">
+          <div class="spot-img">
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80" alt="延南洞法式甜點與早午餐">
+          </div>
+          <div class="spot-body">
+            <div class="spot-meta">
+              <span>YEONNAM-DONG</span>
+              <span>CAFE</span>
+            </div>
+            <h3 class="spot-name">延南洞靜謐庭園可頌烘焙坊</h3>
+            <p class="spot-desc">隱身在林蔭巷弄內的奶油色系烘焙坊，因偶像在 Vlog 中推薦其招牌開心果可頌與維也納咖啡而成為粉絲朝聖必訪名單。</p>
+            <div class="spot-tag-line">路線亮點：避開尖峰時段動線規劃</div>
+          </div>
+        </article>
+
+        <!-- 地點 5 -->
+        <article class="spot-card" data-category="dining">
+          <div class="spot-img">
+            <img src="https://images.unsplash.com/photo-1580651315530-69c8e0026377?auto=format&fit=crop&w=900&q=80" alt="明洞與乙支路傳統韓式料理">
+          </div>
+          <div class="spot-body">
+            <div class="spot-meta">
+              <span>EULJIRO</span>
+              <span>DINING</span>
+            </div>
+            <h3 class="spot-name">乙支路復古排骨湯與經典韓食</h3>
+            <p class="spot-desc">在地經營超過三十年的老字號韓食館，曾獲多檔韓國綜藝與偶像團綜拍攝介紹，品嚐最道地的首爾庶民風味。</p>
+            <div class="spot-tag-line">路線亮點：同款座位區留影・貼心口味調整</div>
+          </div>
+        </article>
+
+        <!-- 地點 6 -->
+        <article class="spot-card" data-category="spot">
+          <div class="spot-img">
+            <img src="https://images.unsplash.com/photo-1548115184-bc6544d06a58?auto=format&fit=crop&w=900&q=80" alt="漢江公園與夜景取景地">
+          </div>
+          <div class="spot-body">
+            <div class="spot-meta">
+              <span>HAN RIVER</span>
+              <span>LANDMARK</span>
+            </div>
+            <h3 class="spot-name">盤浦漢江與經紀公司建築巡禮</h3>
+            <p class="spot-desc">走訪四大娛樂經紀公司周邊街區，傍晚前往韓劇與偶像寫真常見的漢江畔，體驗最道地的夜風野餐與城市天際線。</p>
+            <div class="spot-tag-line">路線亮點：專車點對點接駁・免轉乘步行負擔</div>
+          </div>
+        </article>
+      </div>
+
+      <p class="disclaimer-note">※ 註：本頁面所列地點皆依據公開節目、社群資訊與首爾旅遊資料整理，本行程為獨立規劃之主題旅遊服務，非藝人或經紀公司官方合作活動。</p>
+    </div>
+  </section>
 
   <!-- 極簡頁尾 -->
   <footer>
     <p>© 2026 IDOL ROUTE. All Rights Reserved. | 大學行銷管理課程專題網站</p>
   </footer>
 
-  <!-- 手機版選單展開控制 -->
+  <!-- 互動功能腳本：手機選單 & 明星同款地點分類篩選 -->
   <script>
     function toggleMenu() {
       const nav = document.getElementById('navLinks');
       nav.classList.toggle('open');
+    }
+
+    function closeMenu() {
+      const nav = document.getElementById('navLinks');
+      nav.classList.remove('open');
+    }
+
+    function filterSpots(category, btnElement) {
+      // 更新按鈕 active 樣式
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      btnElement.classList.add('active');
+
+      // 篩選卡片顯示
+      const cards = document.querySelectorAll('.spot-card');
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
     }
   </script>
 
