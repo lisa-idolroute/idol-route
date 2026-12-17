@@ -1007,6 +1007,21 @@
         padding: 28px 20px;
       }
     }
+.lang-btn {
+  background: transparent;
+  border: 1px solid var(--border-light);
+  color: var(--text-black);
+  padding: 4px 10px;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.lang-btn:hover {
+  border-color: var(--champagne-gold);
+  color: var(--champagne-gold);
+}
   </style>
 </head>
 <body>
@@ -1021,6 +1036,7 @@
       <li><a href="#travel-plan" class="nav-item" onclick="closeMenu()">TRAVEL PLAN</a></li>
       <li><a href="#experience" class="nav-item" onclick="closeMenu()">EXPERIENCE</a></li>
       <li><a href="#contact" class="nav-item" onclick="closeMenu()">CONTACT</a></li>
+  <li><button id="langToggle" class="lang-btn" onclick="toggleLanguage()">EN</button></li>
     </ul>
   </header>
 
@@ -1414,7 +1430,7 @@
             <textarea id="userMessage" name="message" class="form-control" placeholder="例如：想了解首爾與釜山/江陵同款路線、成團日期或一日練習生體驗細節..."></textarea>
           </div>
 
-          <button type="submit" class="cta-btn">送出諮詢申請 SEND</button>
+          <button type="submit" class="cta-btn" data-i18n="form_title">送出諮詢申請 SEND</button>
           <div id="formFeedback" class="form-feedback"></div>
         </form>
       </div>
@@ -1564,6 +1580,32 @@ async function submitInquiry(event) {
         }
       });
     });
+let currentLang = 'zh';
+
+const translations = {
+  zh: {
+    'form_title': '送出諮詢申請 SEND',
+    'lang_btn': 'EN'
+  },
+  en: {
+    'form_title': 'SUBMIT INQUIRY',
+    'lang_btn': '中文'
+  }
+};
+
+function toggleLanguage() {
+  currentLang = currentLang === 'zh' ? 'en' : 'zh';
+  const dict = translations[currentLang];
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key]) {
+      el.textContent = dict[key];
+    }
+  });
+
+  document.getElementById('langToggle').textContent = dict['lang_btn'];
+}  
   </script>
 
 </body>
