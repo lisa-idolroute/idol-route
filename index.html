@@ -1211,15 +1211,15 @@
     <div class="section-container">
       <div class="section-header">
         <p class="section-tag">5 DAYS 4 NIGHTS NATIONWIDE PACKAGES</p>
-        <h2 class="section-title">TRAVEL PLAN · 旅行方案選擇</h2>
-        <p class="section-desc">專為喜歡追星也熱愛旅行的你設計，涵蓋韓國全國熱門同款路線，省去繁瑣交通與語言障礙，一次打包住宿、交通、翻譯、保險與明星同款行程。</p>
+        <h2 class="section-title" data-i18n="plan_title">TRAVEL PLAN · 旅行方案選擇</h2>
+        <p class="section-desc" data-i18n="plan_desc">專為喜歡追星也熱愛旅行的你設計，涵蓋韓國全國熱門同款路線，省去繁瑣交通與語言障礙，一次打包住宿、交通、翻譯、保險與明星同款行程。</p>
       </div>
 
       <div class="promo-bar">
-        <div class="promo-label">合作網紅專屬折扣碼：輸入 <span>IDOL95</span> 享 <span>95 折</span>優惠</div>
+       <div class="promo-label" data-i18n="promo_bar_label">合作網紅專屬折扣碼，輸入 IDOL95 享 95 折優惠</div>
         <div class="promo-controls">
-          <input type="text" id="promoInput" class="promo-input" placeholder="輸入折扣碼" aria-label="輸入合作網紅折扣碼">
-          <button type="button" class="promo-btn" onclick="applyPromo()">套用優惠</button>
+          <input type="text" id="promoInput" class="promo-input" placeholder="輸入折扣碼（例如 IDOL95）" data-i18n-placeholder="promo_input_ph">
+          <button type="button" class="promo-btn" onclick="applyPromo()" data-i18n="promo_btn">套用優惠</button>
         </div>
         <div id="promoStatus" class="promo-status"></div>
       </div>
@@ -1228,56 +1228,56 @@
         <!-- 方案 A：小資族追星套餐 -->
         <article class="plan-card">
           <p class="plan-badge">ESSENTIAL EDITION</p>
-          <h3 class="plan-name">BUDGET IDOL｜小資族追星套餐</h3>
-          <p class="plan-subtitle">高 CP 值入門首選・輕鬆踏出韓國全國同款第一步</p>
+          <h3 class="plan-name" data-i18n="plan_a_name">BUDGET IDOL｜小資族追星套餐</h3>
+          <p class="plan-subtitle" data-i18n="plan_a_sub">高 CP 值入門首選，輕鬆踏出韓國全國同款第一步</p>
 
           <div class="plan-price-box">
             <span class="plan-price">NT$15,900</span>
-            <span class="plan-price-note">/ 人（五天四夜）</span>
-            <div id="budgetDiscountText" class="plan-discounted">網紅 95 折優惠價：NT$15,105 / 人（現省 NT$795）</div>
+            <span class="plan-price-note" data-i18n="plan_price_note">/ 人（五天四夜）</span>
+            <div id="budgetDiscountText" class="plan-discounted" data-i18n="plan_a_disc">網紅 95 折優惠價：NT$15,105 / 人（現省 NT$795）</div>
           </div>
 
-          <p class="plan-group-size">成團門檻：<strong>20 人成團</strong></p>
+          <p class="plan-group-size" data-i18n="plan_a_group">成團門檻：20 人成團</p>
 
           <ul class="plan-features">
-            <li>✓ 五天四夜韓國精選住宿與團體交通接駁</li>
-            <li>✓ 旅遊保險與隨行中韓翻譯協助</li>
-            <li>✓ 明星同款咖啡廳、餐廳、景點及周邊店體驗</li>
-            <li class="excluded">－ 不包含一日練習生體驗等高門檻特殊活動</li>
+            <li data-i18n="plan_a_f1">✓ 五天四夜韓國精選住宿與團體交通接駁</li>
+            <li data-i18n="plan_a_f2">✓ 旅遊保險與隨行中韓翻譯協助</li>
+            <li data-i18n="plan_a_f3">✓ 明星同款咖啡廳、餐廳、景點及周邊店體驗</li>
+            <li class="excluded" data-i18n="plan_a_f4">— 不包含一日練習生體驗等豪門級特殊活動</li>
           </ul>
 
-          <a href="#contact" class="plan-btn">預約諮詢小資族追星套餐</a>
+          <a href="#contact" class="plan-btn" data-i18n="plan_a_btn">預約諮詢小資族追星套餐</a>
         </article>
 
         <!-- 方案 B：超豪華追星套餐 -->
         <article class="plan-card vip">
           <p class="plan-badge">SIGNATURE EDITION</p>
-          <h3 class="plan-name">VIP IDOL｜超豪華追星套餐</h3>
-          <p class="plan-subtitle">小團尊榮體驗・深入感受練習生與精品氛圍</p>
+          <h3 class="plan-name" data-i18n="plan_b_name">VIP IDOL｜超豪華追星套餐</h3>
+          <p class="plan-subtitle" data-i18n="plan_b_sub">小團尊榮體驗，深入感受練習生與精品氛圍</p>
 
           <div class="plan-price-box">
             <span class="plan-price">NT$24,900</span>
-            <span class="plan-price-note">/ 人（五天四夜）</span>
-            <div id="vipDiscountText" class="plan-discounted">網紅 95 折優惠價：NT$23,655 / 人（現省 NT$1,245）</div>
+            <span class="plan-price-note" data-i18n="plan_price_note">/ 人（五天四夜）</span>
+            <div id="vipDiscountText" class="plan-discounted" data-i18n="plan_b_disc">網紅 95 折優惠價：NT$23,655 / 人（現省 NT$1,245）</div>
           </div>
 
-          <p class="plan-group-size">成團門檻：<strong>5–10 人小團成團</strong></p>
+          <p class="plan-group-size" data-i18n="plan_b_group">成團門檻：5–10 人小團成團</p>
 
           <ul class="plan-features">
-            <li>✓ 可平躺的大空間獨立座位交通工具</li>
-            <li>✓ 升級四星級以上質感住宿與高品質旅遊環境</li>
-            <li>✓ 包含<strong>一日練習生體驗</strong>與專屬導覽安排</li>
-            <li>✓ 含完整住宿、交通、旅遊保險與翻譯服務</li>
+            <li data-i18n="plan_b_f1">✓ 可平躺的大空間獨立座位交通工具</li>
+            <li data-i18n="plan_b_f2">✓ 升級四星級以上飯店住宿與高品質旅遊環境</li>
+            <li data-i18n="plan_b_f3">✓ 包含一日練習生體驗與專屬導覽安排</li>
+            <li data-i18n="plan_b_f4">✓ 含完整住宿、交通、旅遊保險與翻譯服務</li>
           </ul>
 
-          <a href="#contact" class="plan-btn">預約諮詢超豪華追星套餐</a>
+          <a href="#contact" class="plan-btn" data-i18n="plan_b_btn">預約諮詢超豪華追星套餐</a>
         </article>
       </div>
 
       <!-- 互動功能：五天四夜行程企劃切換 -->
       <div class="itinerary-box">
         <div class="itinerary-header-row">
-          <h3 class="itinerary-heading">五天四夜韓國全國行程亮點預覽</h3>
+          <h3 class="itinerary-heading" data-i18n="itin_heading">五天四夜韓國全國行程亮點預覽</h3>
           <div class="day-tabs">
             <button type="button" class="day-btn active" onclick="switchDay(1, this)">DAY 1</button>
             <button type="button" class="day-btn" onclick="switchDay(2, this)">DAY 2</button>
@@ -1623,6 +1623,31 @@ const translations = {
     'exp_s4_desc': '全程配備專業中韓翻譯，溝通零障礙；活動結束後提供精修概念照電子檔與結業紀念證書。',
     'exp_cta': '洽詢超豪華追星套餐',
     'exp_disclaimer': '※ 註：一日練習生體驗為與韓國專業演藝培訓與造型機構合作之主題文化體驗課程，非特定經紀公司之練習生選秀或官方出道培訓；體驗內容可自由選擇動態或靜態並客製化調整。',
+    'plan_title': 'TRAVEL PLAN · 旅行方案選擇',
+    'plan_desc': '專為喜歡追星也熱愛旅行的你設計，涵蓋韓國全國熱門同款路線，省去繁瑣規劃。',
+    'promo_bar_label': '合作網紅專屬折扣碼，輸入 IDOL95 享 95 折優惠',
+    'promo_input_ph': '輸入折扣碼（例如 IDOL95）',
+    'promo_btn': '套用優惠',
+    'plan_a_name': 'BUDGET IDOL｜小資族追星套餐',
+    'plan_a_sub': '高 CP 值入門首選，輕鬆踏出韓國全國同款第一步',
+    'plan_price_note': '/ 人（五天四夜）',
+    'plan_a_disc': '網紅 95 折優惠價：NT$15,105 / 人（現省 NT$795）',
+    'plan_a_group': '成團門檻：20 人成團',
+    'plan_a_f1': '✓ 五天四夜韓國精選住宿與團體交通接駁',
+    'plan_a_f2': '✓ 旅遊保險與隨行中韓翻譯協助',
+    'plan_a_f3': '✓ 明星同款咖啡廳、餐廳、景點及周邊店體驗',
+    'plan_a_f4': '— 不包含一日練習生體驗等豪門級特殊活動',
+    'plan_a_btn': '預約諮詢小資族追星套餐',
+    'plan_b_name': 'VIP IDOL｜超豪華追星套餐',
+    'plan_b_sub': '小團尊榮體驗，深入感受練習生與精品氛圍',
+    'plan_b_disc': '網紅 95 折優惠價：NT$23,655 / 人（現省 NT$1,245）',
+    'plan_b_group': '成團門檻：5–10 人小團成團',
+    'plan_b_f1': '✓ 可平躺的大空間獨立座位交通工具',
+    'plan_b_f2': '✓ 升級四星級以上飯店住宿與高品質旅遊環境',
+    'plan_b_f3': '✓ 包含一日練習生體驗與專屬導覽安排',
+    'plan_b_f4': '✓ 含完整住宿、交通、旅遊保險與翻譯服務',
+    'plan_b_btn': '預約諮詢超豪華追星套餐',
+    'itin_heading': '五天四夜韓國全國行程亮點預覽',
     'lang_btn': 'EN'
   },
   en: {
@@ -1667,6 +1692,31 @@ const translations = {
     'exp_s4_desc': 'Full-time Korean-Chinese interpreter included for seamless communication, plus retouched digital concept photos and a completion certificate afterward.',
     'exp_cta': 'INQUIRE DELUXE PACKAGE',
     'exp_disclaimer': '* Note: The One-Day Trainee Experience is a themed cultural workshop held with professional Korean training and styling partners, not an official agency audition or debut program. Activities are customizable between dynamic and static options.',
+    'plan_title': 'TRAVEL PLAN · PACKAGES',
+    'plan_desc': 'Designed for fans who love to travel—covering popular idol-inspired routes across Korea without the planning stress.',
+    'promo_bar_label': 'Partner Creator Promo Code: Enter IDOL95 for 5% Off',
+    'promo_input_ph': 'Enter promo code (e.g., IDOL95)',
+    'promo_btn': 'APPLY',
+    'plan_a_name': 'BUDGET IDOL｜Essential Fan Package',
+    'plan_a_sub': 'Best-value starter tour to kick off your idol-inspired Korea journey.',
+    'plan_price_note': '/ person (5D4N)',
+    'plan_a_disc': '5% Off Promo Price: NT$15,105 / person (Save NT$795)',
+    'plan_a_group': 'Group Size: 20+ guests',
+    'plan_a_f1': '✓ 5D4N selected Korea accommodation & group transfers',
+    'plan_a_f2': '✓ Travel insurance & bilingual interpreter support',
+    'plan_a_f3': '✓ Idol-visited cafés, restaurants, spots & merch stores',
+    'plan_a_f4': '— Excludes One-Day Trainee Experience & VIP activities',
+    'plan_a_btn': 'INQUIRE ESSENTIAL PACKAGE',
+    'plan_b_name': 'VIP IDOL｜Deluxe Fan Package',
+    'plan_b_sub': 'Exclusive small-group experience with luxury trainee vibes',
+    'plan_b_disc': '5% Off Promo Price: NT$23,655 / person (Save NT$1,245)',
+    'plan_b_group': 'Group Size: 5–10 guests',
+    'plan_b_f1': '✓ Spacious lie-flat independent seating transport',
+    'plan_b_f2': '✓ Upgraded 4-star+ hotels & premium travel environment',
+    'plan_b_f3': '✓ Includes One-Day Trainee Experience & private guide',
+    'plan_b_f4': '✓ Full accommodation, transport, insurance & interpreter',
+    'plan_b_btn': 'INQUIRE DELUXE PACKAGE',
+    'itin_heading': '5D4N Korea Itinerary Highlights',
     'lang_btn': '中文'
   }
 };
