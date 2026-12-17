@@ -1402,32 +1402,32 @@
 
           <div class="form-row">
             <div class="form-group">
-              <label for="userName">您的稱呼 / NAME *</label>
-              <input type="text" id="userName" name="name" class="form-control" placeholder="例如：林小姐" required>
+              <label for="userName" data-i18n="label_name">您的稱呼 / NAME *</label>
+              <input type="text" id="userName" name="name" class="form-control" placeholder="例如：林小姐" data-i18n-placeholder="ph_name" required>
             </div>
             <div class="form-group">
-              <label for="userContact">聯絡信箱或 IG / EMAIL OR IG *</label>
-              <input type="text" id="userContact" name="contact" class="form-control" placeholder="例如：@idolroute_fan" required>
+              <label for="userContact" data-i18n="label_contact">聯絡信箱或 IG / EMAIL OR IG *</label>
+              <input type="text" id="userContact" name="contact" class="form-control" placeholder="例如：@idolroute_fan" data-i18n-placeholder="ph_contact" required>
             </div>
           </div>
 
           <div class="form-row">
             <div class="form-group">
-              <label for="planSelect">偏好套餐 / PACKAGE</label>
+              <label for="planSelect" data-i18n="label_plan">偏好套餐 / PACKAGE</label>
               <select id="planSelect" name="package" class="form-control">
                 <option value="小資族追星套餐 (NT$15,900)">小資族追星套餐（NT$15,900）</option>
                 <option value="超豪華追星套餐 (NT$24,900)">超豪華追星套餐（NT$24,900）</option>
               </select>
             </div>
             <div class="form-group">
-              <label for="formPromo">網紅折扣碼 / PROMO CODE (95折)</label>
-              <input type="text" id="formPromo" name="promo_code" class="form-control" placeholder="選填，例如：IDOL95">
+              <label for="formPromo" data-i18n="label_promo">網紅折扣碼 / PROMO CODE (95折)</label>
+              <input type="text" id="formPromo" name="promo_code" class="form-control" placeholder="選填，例如：IDOL95" data-i18n-placeholder="ph_promo">
             </div>
           </div>
 
           <div class="form-group">
-            <label for="userMessage">想造訪的韓國城市、地點類型或疑問 / MESSAGE</label>
-            <textarea id="userMessage" name="message" class="form-control" placeholder="例如：想了解首爾與釜山/江陵同款路線、成團日期或一日練習生體驗細節..."></textarea>
+            <label for="userMessage" data-i18n="label_msg">想造訪的韓國城市、地點類型或疑問 / MESSAGE</label>
+            <textarea id="userMessage" name="message" class="form-control" placeholder="例如：想了解首爾與釜山/江陵同款路線、成團日期或一日練習生體驗細節..." data-i18n-placeholder="ph_msg"></textarea>
           </div>
 
           <button type="submit" class="cta-btn" data-i18n="form_title">送出諮詢申請 SEND</button>
@@ -1591,6 +1591,15 @@ const translations = {
     'nav_contact': '立即諮詢',
     'hero_sub': '跟著 idol 遊世界 － 五天四夜韓國全國同款美學旅行',
     'hero_cta': '探索行程 EXPLORE',
+    'label_name': '您的稱呼 / NAME *',
+    'ph_name': '例如：林小姐',
+    'label_contact': '聯絡信箱或 IG / EMAIL OR IG *',
+    'ph_contact': '例如：@idolroute_fan',
+    'label_plan': '偏好套餐 / PACKAGE',
+    'label_promo': '網紅折扣碼 / PROMO CODE (95折)',
+    'ph_promo': '選填，例如：IDOL95',
+    'label_msg': '想造訪的韓國城市、地點類型或疑問 / MESSAGE',
+    'ph_msg': '例如：想了解首爾與釜山/江陵同款路線、成團日期或一日練習生體驗細節...',
     'form_title': '送出諮詢申請 SEND',
     'lang_btn': 'EN'
   },
@@ -1602,6 +1611,15 @@ const translations = {
     'nav_contact': 'CONTACT',
     'hero_sub': 'Follow Your Idol Across Korea — 5D4N Curated Aesthetic Tour',
     'hero_cta': 'EXPLORE ITINERARY',
+    'label_name': 'YOUR NAME *',
+    'ph_name': 'e.g., Lisa Lin',
+    'label_contact': 'EMAIL OR INSTAGRAM *',
+    'ph_contact': 'e.g., @idolroute_fan',
+    'label_plan': 'PREFERRED PACKAGE',
+    'label_promo': 'PROMO CODE (5% OFF)',
+    'ph_promo': 'Optional, e.g., IDOL95',
+    'label_msg': 'PREFERRED CITIES, SPOTS OR QUESTIONS',
+    'ph_msg': 'e.g., Seoul/Busan routes, tour dates, or trainee experience details...',
     'form_title': 'SUBMIT INQUIRY',
     'lang_btn': '中文'
   }
@@ -1611,6 +1629,7 @@ function toggleLanguage() {
   currentLang = currentLang === 'zh' ? 'en' : 'zh';
   const dict = translations[currentLang];
 
+  // 切換一般文字
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
     if (dict[key]) {
@@ -1618,8 +1637,16 @@ function toggleLanguage() {
     }
   });
 
+  // 切換輸入框的 placeholder 提示文字
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    if (dict[key]) {
+      el.placeholder = dict[key];
+    }
+  });
+
   document.getElementById('langToggle').textContent = dict['lang_btn'];
-}  
+}
   </script>
 
 </body>
