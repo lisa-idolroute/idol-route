@@ -1031,11 +1031,11 @@
     <a href="#home" class="brand-logo">IDOL ROUTE.</a>
     <button class="menu-toggle" aria-label="開啟選單" onclick="toggleMenu()">☰</button>
     <ul class="nav-links" id="navLinks">
-      <li><a href="#home" class="nav-item active" onclick="closeMenu()">HOME</a></li>
-      <li><a href="#star-map" class="nav-item" onclick="closeMenu()">STAR MAP</a></li>
-      <li><a href="#travel-plan" class="nav-item" onclick="closeMenu()">TRAVEL PLAN</a></li>
-      <li><a href="#experience" class="nav-item" onclick="closeMenu()">EXPERIENCE</a></li>
-      <li><a href="#contact" class="nav-item" onclick="closeMenu()">CONTACT</a></li>
+    <li><a href="#home" class="nav-item active" onclick="closeMenu()" data-i18n="nav_home">HOME</a></li>
+<li><a href="#star-map" class="nav-item" onclick="closeMenu()" data-i18n="nav_map">STAR MAP</a></li>
+<li><a href="#travel-plan" class="nav-item" onclick="closeMenu()" data-i18n="nav_plan">TRAVEL PLAN</a></li>
+<li><a href="#experience" class="nav-item" onclick="closeMenu()" data-i18n="nav_exp">EXPERIENCE</a></li>
+<li><a href="#contact" class="nav-item" onclick="closeMenu()" data-i18n="nav_contact">CONTACT</a></li>
   <li><button id="langToggle" class="lang-btn" onclick="toggleLanguage()">EN</button></li>
     </ul>
   </header>
@@ -1044,8 +1044,8 @@
   <section id="home" class="hero">
     <p class="hero-tag">CURATED KOREA EXPERIENCE</p>
     <h1 class="hero-title">Your Idol. <em>Your Korea.</em> Your Story.</h1>
-    <p class="hero-subtitle">跟著 idol 遊世界 — 五天四夜韓國全國同款美學旅行</p>
-    <a href="#star-map" class="cta-btn">探索行程 EXPLORE</a>
+    <p class="hero-subtitle" data-i18n="hero_sub">跟著 idol 遊世界 － 五天四夜韓國全國同款美學旅行</p>
+<a href="#star-map" class="cta-btn" data-i18n="hero_cta">探索行程 EXPLORE</a>
 
     <div class="editorial-line"></div>
 
@@ -1584,10 +1584,24 @@ let currentLang = 'zh';
 
 const translations = {
   zh: {
+    'nav_home': 'HOME',
+    'nav_map': 'STAR MAP',
+    'nav_plan': 'TRAVEL PLAN',
+    'nav_exp': 'EXPERIENCE',
+    'nav_contact': 'CONTACT',
+    'hero_sub': '跟著 idol 遊世界 － 五天四夜韓國全國同款美學旅行',
+    'hero_cta': '探索行程 EXPLORE',
     'form_title': '送出諮詢申請 SEND',
     'lang_btn': 'EN'
   },
   en: {
+    'nav_home': 'HOME',
+    'nav_map': '首頁地圖',
+    'nav_plan': '行程方案',
+    'nav_exp': '體驗課程',
+    'nav_contact': '立即諮詢',
+    'hero_sub': 'Follow Your Idol Across Korea — 5D4N Curated Aesthetic Tour',
+    'hero_cta': 'EXPLORE ITINERARY',
     'form_title': 'SUBMIT INQUIRY',
     'lang_btn': '中文'
   }
