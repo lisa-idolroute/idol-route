@@ -1828,7 +1828,7 @@ const translations = {
 };
 
 function toggleLanguage() {
-  ccurrentLang = currentLang === 'zh' ? 'en' : 'zh';
+  currentLang = currentLang === 'zh' ? 'en' : 'zh';
   document.documentElement.lang = currentLang;
   const dict = translations[currentLang];
 
