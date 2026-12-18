@@ -1861,7 +1861,7 @@ function toggleLanguage() {
       document.getElementById('dayDesc').textContent = info.desc;
       document.getElementById('dayNote').textContent = info.note;
       // 同步修正「詳情 / 收合」按鈕文字（依照卡片是否已展開）
-  document.querySelectorAll('.detail-toggle-btn').forEach(btn => {
+document.querySelectorAll('.detail-toggle-btn').forEach(btn => {
     const match = btn.getAttribute('onclick')?.match(/toggleDetail\('([^']+)'/);
     if (!match) return;
     const panel = document.getElementById(match[1]);
@@ -1870,9 +1870,9 @@ function toggleLanguage() {
     btn.textContent = isOpen
       ? (isEn ? 'DETAIL -' : '收合 DETAIL -')
       : (isEn ? 'DETAIL +' : '詳情 DETAIL +');
-  });
-  }
+});
 }
+
 function applyLanguage(lang) {
   currentLang = lang;
   document.documentElement.lang = lang;
@@ -1889,9 +1889,13 @@ function applyLanguage(lang) {
   const toggleBtn = document.getElementById('langToggle');
   if (toggleBtn && dict['lang_btn']) toggleBtn.textContent = dict['lang_btn'];
 }
-window.addEventListener('DOMContentLoaded', () => applyLanguage(currentLang));
-}
-  </script>
 
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  applyLanguage(currentLang);
+});
+}
+</script>
 </body>
 </html>
