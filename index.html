@@ -1858,6 +1858,17 @@ function toggleLanguage() {
       document.getElementById('dayTitle').textContent = info.title;
       document.getElementById('dayDesc').textContent = info.desc;
       document.getElementById('dayNote').textContent = info.note;
+      // 同步修正「詳情 / 收合」按鈕文字（依照卡片是否已展開）
+  document.querySelectorAll('.detail-toggle-btn').forEach(btn => {
+    const match = btn.getAttribute('onclick')?.match(/toggleDetail\('([^']+)'/);
+    if (!match) return;
+    const panel = document.getElementById(match[1]);
+    const isOpen = panel && panel.classList.contains('open');
+    const isEn = currentLang === 'en';
+    btn.textContent = isOpen
+      ? (isEn ? 'DETAIL -' : '收合 DETAIL -')
+      : (isEn ? 'DETAIL +' : '詳情 DETAIL +');
+  });
   }
 }
 }
