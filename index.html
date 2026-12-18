@@ -1828,7 +1828,8 @@ const translations = {
 };
 
 function toggleLanguage() {
-  currentLang = currentLang === 'zh' ? 'en' : 'zh';
+  ccurrentLang = currentLang === 'zh' ? 'en' : 'zh';
+  document.documentElement.lang = currentLang;
   const dict = translations[currentLang];
 
   // 切換一般文字
@@ -1848,6 +1849,17 @@ function toggleLanguage() {
   });
 
   document.getElementById('langToggle').textContent = dict['lang_btn'];
+  const activeDayBtn = document.querySelector('.day-btn.active');
+  if (activeDayBtn) {
+    const match = activeDayBtn.getAttribute('onclick')?.match(/switchDay\((\d+)/);
+    const activeDay = match ? Number(match[1]) : 1;
+    const info = itineraryData?.[currentLang]?.[activeDay];
+    if (info) {
+      document.getElementById('dayTitle').textContent = info.title;
+      document.getElementById('dayDesc').textContent = info.desc;
+      document.getElementById('dayNote').textContent = info.note;
+  }
+}
 }
   </script>
 
