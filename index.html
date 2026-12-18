@@ -278,6 +278,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 36px;
+      align-items: start;
     }
 
     .spot-card {
@@ -1086,7 +1087,7 @@
             </div>
             <h3 class="spot-name" data-i18n="spot1_name">首爾聖水洞紅磚手沖咖啡空間</h3>
             <p class="spot-desc" data-i18n="spot1_desc">由舊倉庫改建的極簡咖啡廳，常出現在多組人氣男團與女團成員的日常社群打卡照中，保留原始水泥肌理與大片自然採光</p>
-            <div id="detail-1" class="spot-detail-panel">
+            <div id="detail-1" class="spot-detail-panel" data-i18n="spot1_detail">
               預計停留：90 分鐘｜動線安排：專車接駁避開週末午後排隊人潮｜適用方案：小資族 &amp; 超豪華套餐
             </div>
             <div class="spot-footer">
@@ -1107,7 +1108,7 @@
             </div>
             <h3 class="spot-name" data-i18n="spot2_name">釜山海雲台熟成韓牛與海鮮料理</h3>
             <p class="spot-desc" data-i18n="spot2_desc">結合南韓港都海景與頂級韓牛、海鮮料理的人氣餐廳，也是許多偶像巡演至釜山時常造訪的同款美食聚餐據點。</p>
-            <div id="detail-2" class="spot-detail-panel">
+            <div id="detail-2" class="spot-detail-panel" data-i18n="spot2_detail">
               預計停留：120 分鐘｜動線安排：提前訂位並由隨行翻譯協助點餐與料理介紹｜適用方案：小資族 &amp; 超豪華套餐
             </div>
             <div class="spot-footer">
@@ -1128,7 +1129,7 @@
             </div>
             <h3 class="spot-name" data-i18n="spot3_name">漢南洞黑膠與 K-POP 概念選物店</h3>
             <p class="spot-desc" data-i18n="spot3_desc">結合音響試聽區、限量實體專輯與設計師周邊的複合式美學空間，可一次蒐集最新回歸專輯與韓國限定官方周邊。</p>
-            <div id="detail-3" class="spot-detail-panel">
+            <div id="detail-3" class="spot-detail-panel" data-i18n="spot3_detail">
               預計停留：100 分鐘｜動線安排：協助確認通路特典與大型購物袋專車載運｜適用方案：小資族 &amp; 超豪華套餐
             </div>
             <div class="spot-footer">
@@ -1149,7 +1150,7 @@
             </div>
             <h3 class="spot-name" data-i18n="spot4_name">江陵海岸景觀咖啡與甜點工坊</h3>
             <p class="spot-desc" data-i18n="spot4_desc">坐擁東海海岸線的聊癒咖啡廳，常作為偶像畫報、MV 拍攝或度假vlog取景地，白天與黃昏都擁有極具電影感的景致。</p>
-            <div id="detail-4" class="spot-detail-panel">
+            <div id="detail-4" class="spot-detail-panel" data-i18n="spot4_detail">
               預計停留：80 分鐘｜動線安排：跨城專車直達海岸路線，免去長途轉乘｜適用方案：小資族 &amp; 超豪華套餐
             </div>
             <div class="spot-footer">
@@ -1170,7 +1171,7 @@
             </div>
             <h3 class="spot-name" data-i18n="spot5_name">乙支路復古排骨湯與經典韓食</h3>
             <p class="spot-desc" data-i18n="spot5_desc">在地經營超過三十年的老字號韓食館，曾獲多檔韓國綜藝與偶像團綜拍攝介紹，品嚐最道地的韓國庶民風味。</p>
-            <div id="detail-5" class="spot-detail-panel">
+            <div id="detail-5" class="spot-detail-panel" data-i18n="spot5_detail">
               預計停留：90 分鐘｜動線安排：團體共餐座位預留，可依口味調整辣度｜適用方案：小資族 &amp; 超豪華套餐
             </div>
             <div class="spot-footer">
@@ -1191,7 +1192,7 @@
             </div>
             <h3 class="spot-name" data-i18n="spot6_name">韓國經典拍攝地與經紀公司巡禮</h3>
             <p class="spot-desc" data-i18n="spot6_desc">串聯首爾經紀公司周邊街區、漢江畔與韓國各地熱門寫真/MV 拍攝景點，一次體驗都市節奏與自然景致交織的同款路線。</p>
-            <div id="detail-6" class="spot-detail-panel">
+            <div id="detail-6" class="spot-detail-panel" data-i18n="spot6_detail">
               預計停留：110 分鐘｜動線安排：專車點對點接駁，免去跨區轉乘與步行負擔｜適用方案：小資族 &amp; 超豪華套餐
             </div>
             <div class="spot-footer">
@@ -1528,7 +1529,8 @@
     function toggleDetail(panelId, btnElement) {
       const panel = document.getElementById(panelId);
       const isOpen = panel.classList.toggle('open');
-      btnElement.textContent = isOpen ? '收合 DETAIL －' : '詳情 DETAIL +';
+      const isEn = document.documentElement.lang === 'en';
+      btnElement.textContent = isOpen ? (isEn ? 'DETAIL -' : '收合 DETAIL -') : (isEn ? 'DETAIL +' : '詳情 DETAIL +');
     }
 
     function switchDay(dayNum, btnElement) {
@@ -1710,6 +1712,12 @@ const translations = {
     'spot6_desc': '串聯首爾經紀公司周邊街區、漢江畔與韓國各地熱門寫真/MV 拍攝景點，一次體驗都市節奏與自然景致交織的同款路線。',
     'spot6_tag': '專車點對點接駁',
     'map_disclaimer': '※ 註：本頁面所列地點皆依據公開節目、社群資訊與韓國旅遊資料整理，本行程為獨立規劃之主題旅遊服務，非藝人或經紀公司官方行程。',
+    'spot1_detail': '預計停留：90 分鐘｜動線安排：專車接駁避開週末午後排隊人潮｜適用方案：小資族 & 超豪華套餐',
+    'spot2_detail': '預計停留：120 分鐘｜動線安排：提前訂位並由隨行翻譯協助點餐與料理介紹｜適用方案：小資族 & 超豪華套餐',
+    'spot3_detail': '預計停留：100 分鐘｜動線安排：協助確認通路特典與大型購物袋專車載運｜適用方案：小資族 & 超豪華套餐',
+    'spot4_detail': '預計停留：80 分鐘｜動線安排：跨城專車直達海岸路線，免去長途轉乘｜適用方案：小資族 & 超豪華套餐',
+    'spot5_detail': '預計停留：90 分鐘｜動線安排：團體共餐座位預留，可依口味調整辣度｜適用方案：小資族 & 超豪華套餐',
+    'spot6_detail': '預計停留：110 分鐘｜動線安排：專車點對點接駁，免去跨區轉乘與步行負擔｜適用方案：小資族 & 超豪華套餐',
     'lang_btn': 'EN'
   },
   en: {
@@ -1809,6 +1817,12 @@ const translations = {
     'spot6_desc': 'Connects Seoul agency streets, the Han River, and nationwide MV/photoshoot landmarks for a balanced city-and-nature idol route.',
     'spot6_tag': 'Point-to-point transfers',
     'map_disclaimer': '* Note: Listed spots are curated from public broadcasts, social posts, and Korea tourism info. This is an independent themed tour service, not an official agency or artist program.',
+    'spot1_detail': 'Estimated Stay: 90 mins | Logistics: Private transfer to skip weekend afternoon queues | Packages: Essential & Deluxe',
+    'spot2_detail': 'Estimated Stay: 120 mins | Logistics: Priority reservation & interpreter-assisted ordering | Packages: Essential & Deluxe',
+    'spot3_detail': 'Estimated Stay: 100 mins | Logistics: Pre-order benefit check & private van storage for large bags | Packages: Essential & Deluxe',
+    'spot4_detail': 'Estimated Stay: 80 mins | Logistics: Direct intercity private transfer along the coast | Packages: Essential & Deluxe',
+    'spot5_detail': 'Estimated Stay: 90 mins | Logistics: Reserved group table with customizable spice levels | Packages: Essential & Deluxe',
+    'spot6_detail': 'Estimated Stay: 110 mins | Logistics: Door-to-door private transfer with minimal walking | Packages: Essential & Deluxe',
     'lang_btn': '中文'
   }
 };
