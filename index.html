@@ -1063,15 +1063,15 @@
     <div class="section-container">
       <div class="section-header">
         <p class="section-tag">CURATED DESTINATIONS ACROSS KOREA</p>
-        <h2 class="section-title">STAR MAP · 韓國全國明星同款足跡</h2>
-        <p class="section-desc">精選韓星日常造訪的質感咖啡廳、私房韓食餐廳、MV 與畫報取景地及專輯周邊選物空間，橫跨首爾、釜山與江原道等熱門城市，由專車與隨行翻譯帶領深入探索。</p>
+        <h2 class="section-title" data-i18n="map_title">STAR MAP · 韓國全國明星同款足跡</h2>
+        <p class="section-desc" data-i18n="map_desc">精選韓星日常造訪的質感咖啡廳、私房韓食餐廳、MV 與畫報取景地及專輯周邊選物空間，橫跨首爾、釜山與江原道等熱門城市，由專車與隨行翻譯帶領深入探索。</p>
       </div>
 
       <div class="filter-tabs">
-        <button class="filter-btn active" onclick="filterSpots('all', this)">ALL 全部精選</button>
-        <button class="filter-btn" onclick="filterSpots('cafe', this)">CAFE 質感咖啡廳</button>
-        <button class="filter-btn" onclick="filterSpots('dining', this)">DINING 同款餐廳</button>
-        <button class="filter-btn" onclick="filterSpots('spot', this)">SPOT 景點與周邊店</button>
+        <button class="filter-btn active" onclick="filterSpots('all', this)" data-i18n="map_f_all">ALL 全部景點</button>
+        <button class="filter-btn" onclick="filterSpots('cafe', this)" data-i18n="map_f_cafe">CAFE 質感咖啡廳</button>
+        <button class="filter-btn" onclick="filterSpots('dining', this)" data-i18n="map_f_dining">DINING 同款餐廳</button>
+        <button class="filter-btn" onclick="filterSpots('spot', this)" data-i18n="map_f_spot">SPOT 景點與周邊店</button>
       </div>
 
       <div class="spot-grid">
@@ -1084,14 +1084,14 @@
               <span>SEOUL · SEONGSU</span>
               <span>CAFE</span>
             </div>
-            <h3 class="spot-name">首爾聖水洞紅磚手沖咖啡空間</h3>
-            <p class="spot-desc">由舊倉庫改建的極簡咖啡廳，常出現在多組人氣男團與女團成員的日常社群打卡照中，保留原始水泥肌理與大片自然採光。</p>
+            <h3 class="spot-name" data-i18n="spot1_name">首爾聖水洞紅磚手沖咖啡空間</h3>
+            <p class="spot-desc" data-i18n="spot1_desc">由舊倉庫改建的極簡咖啡廳，常出現在多組人氣男團與女團成員的日常社群打卡照中，保留原始水泥肌理與大片自然採光</p>
             <div id="detail-1" class="spot-detail-panel">
-              建議停留：90 分鐘｜動線安排：專車接駁避開週末午後排隊人潮｜適用方案：小資族 &amp; 超豪華套餐
+              預計停留：90 分鐘｜動線安排：專車接駁避開週末午後排隊人潮｜適用方案：小資族 &amp; 超豪華套餐
             </div>
             <div class="spot-footer">
-              <span class="spot-tag-line">預約制窗口席位</span>
-              <button type="button" class="detail-toggle-btn" onclick="toggleDetail('detail-1', this)">詳情 DETAIL +</button>
+              <span class="spot-tag-line" data-i18n="spot1_tag">預約窗邊口席位</span>
+              <button type="button" class="detail-toggle-btn" onclick="toggleDetail('detail-1', this)" data-i18n="map_detail_btn">詳情 DETAIL +</button>
             </div>
           </div>
         </article>
@@ -1105,14 +1105,14 @@
               <span>BUSAN · HAEUNDAE</span>
               <span>DINING</span>
             </div>
-            <h3 class="spot-name">釜山海雲台熟成韓牛與海鮮料理</h3>
-            <p class="spot-desc">結合南韓港都海景與頂級韓牛、海鮮料理的人氣餐廳，也是許多偶像巡演至釜山時常造訪的同款美食聚餐據點。</p>
+            <h3 class="spot-name" data-i18n="spot2_name">釜山海雲台熟成韓牛與海鮮料理</h3>
+            <p class="spot-desc" data-i18n="spot2_desc">結合南韓港都海景與頂級韓牛、海鮮料理的人氣餐廳，也是許多偶像巡演至釜山時常造訪的同款美食聚餐據點。</p>
             <div id="detail-2" class="spot-detail-panel">
-              建議停留：120 分鐘｜動線安排：提前訂位並由隨行翻譯協助點餐與料理介紹｜適用方案：小資族 &amp; 超豪華套餐
+              預計停留：120 分鐘｜動線安排：提前訂位並由隨行翻譯協助點餐與料理介紹｜適用方案：小資族 &amp; 超豪華套餐
             </div>
             <div class="spot-footer">
-              <span class="spot-tag-line">免排隊預訂・翻譯協助</span>
-              <button type="button" class="detail-toggle-btn" onclick="toggleDetail('detail-2', this)">詳情 DETAIL +</button>
+              <span class="spot-tag-line" data-i18n="spot2_tag">免排隊預訂・翻譯協助</span>
+              <button type="button" class="detail-toggle-btn" onclick="toggleDetail('detail-2', this)" data-i18n="map_detail_btn">詳情 DETAIL +</button>
             </div>
           </div>
         </article>
@@ -1126,14 +1126,14 @@
               <span>SEOUL · HANNAM</span>
               <span>ALBUM &amp; MERCH</span>
             </div>
-            <h3 class="spot-name">漢南洞黑膠與 K-POP 概念選物店</h3>
-            <p class="spot-desc">結合音響試聽區、限量實體專輯與設計師周邊的複合式美學空間，可一次蒐集最新回歸專輯與韓國限定官方周邊。</p>
+            <h3 class="spot-name" data-i18n="spot3_name">漢南洞黑膠與 K-POP 概念選物店</h3>
+            <p class="spot-desc" data-i18n="spot3_desc">結合音響試聽區、限量實體專輯與設計師周邊的複合式美學空間，可一次蒐集最新回歸專輯與韓國限定官方周邊。</p>
             <div id="detail-3" class="spot-detail-panel">
-              建議停留：100 分鐘｜動線安排：協助確認通路特典與大型購物袋專車載運｜適用方案：小資族 &amp; 超豪華套餐
+              預計停留：100 分鐘｜動線安排：協助確認通路特典與大型購物袋專車載運｜適用方案：小資族 &amp; 超豪華套餐
             </div>
             <div class="spot-footer">
-              <span class="spot-tag-line">專輯與周邊選物</span>
-              <button type="button" class="detail-toggle-btn" onclick="toggleDetail('detail-3', this)">詳情 DETAIL +</button>
+              <span class="spot-tag-line" data-i18n="spot3_tag">專輯與周邊選物</span>
+              <button type="button" class="detail-toggle-btn" onclick="toggleDetail('detail-3', this)" data-i18n="map_detail_btn">詳情 DETAIL +</button>
             </div>
           </div>
         </article>
@@ -1147,14 +1147,14 @@
               <span>GANGNEUNG · COAST</span>
               <span>CAFE</span>
             </div>
-            <h3 class="spot-name">江陵海岸景觀咖啡與甜點工坊</h3>
-            <p class="spot-desc">坐擁東海海岸線的靜謐咖啡館，常作為偶像團綜、MV 拍攝或度假畫報的取景地，白天與黃昏都擁有極具電影感的景色。</p>
+            <h3 class="spot-name" data-i18n="spot4_name">江陵海岸景觀咖啡與甜點工坊</h3>
+            <p class="spot-desc" data-i18n="spot4_desc">坐擁東海海岸線的聊癒咖啡廳，常作為偶像畫報、MV 拍攝或度假vlog取景地，白天與黃昏都擁有極具電影感的景致。</p>
             <div id="detail-4" class="spot-detail-panel">
-              建議停留：80 分鐘｜動線安排：跨城專車直達海岸路線，免去長途轉乘｜適用方案：小資族 &amp; 超豪華套餐
+              預計停留：80 分鐘｜動線安排：跨城專車直達海岸路線，免去長途轉乘｜適用方案：小資族 &amp; 超豪華套餐
             </div>
             <div class="spot-footer">
-              <span class="spot-tag-line">海岸 MV 同款氛圍</span>
-              <button type="button" class="detail-toggle-btn" onclick="toggleDetail('detail-4', this)">詳情 DETAIL +</button>
+              <span class="spot-tag-line" data-i18n="spot4_tag">海岸 MV 同款取景</span>
+              <button type="button" class="detail-toggle-btn" onclick="toggleDetail('detail-4', this)" data-i18n="map_detail_btn">詳情 DETAIL +</button>
             </div>
           </div>
         </article>
@@ -1168,14 +1168,14 @@
               <span>SEOUL · EULJIRO</span>
               <span>DINING</span>
             </div>
-            <h3 class="spot-name">乙支路復古排骨湯與經典韓食</h3>
-            <p class="spot-desc">在地經營超過三十年的老字號韓食館，曾獲多檔韓國綜藝與偶像團綜拍攝介紹，品嚐最道地的韓國庶民風味。</p>
+            <h3 class="spot-name" data-i18n="spot5_name">乙支路復古排骨湯與經典韓食</h3>
+            <p class="spot-desc" data-i18n="spot5_desc">在地經營超過三十年的老字號韓食館，曾獲多檔韓國綜藝與偶像團綜拍攝介紹，品嚐最道地的韓國庶民風味。</p>
             <div id="detail-5" class="spot-detail-panel">
-              建議停留：90 分鐘｜動線安排：團體共餐座位預留，可依口味調整辣度｜適用方案：小資族 &amp; 超豪華套餐
+              預計停留：90 分鐘｜動線安排：團體共餐座位預留，可依口味調整辣度｜適用方案：小資族 &amp; 超豪華套餐
             </div>
             <div class="spot-footer">
-              <span class="spot-tag-line">團綜同款料理</span>
-              <button type="button" class="detail-toggle-btn" onclick="toggleDetail('detail-5', this)">詳情 DETAIL +</button>
+              <span class="spot-tag-line" data-i18n="spot5_tag">團綜同款料理</span>
+              <button type="button" class="detail-toggle-btn" onclick="toggleDetail('detail-5', this)" data-i18n="map_detail_btn">詳情 DETAIL +</button>
             </div>
           </div>
         </article>
@@ -1189,20 +1189,20 @@
               <span>NATIONWIDE · ROUTE</span>
               <span>LANDMARK</span>
             </div>
-            <h3 class="spot-name">韓國經典拍攝地與經紀公司巡禮</h3>
-            <p class="spot-desc">串聯首爾經紀公司周邊街區、漢江畔與韓國各地熱門寫真/MV 拍攝景點，一次體驗都市節奏與自然景致交織的同款路線。</p>
+            <h3 class="spot-name" data-i18n="spot6_name">韓國經典拍攝地與經紀公司巡禮</h3>
+            <p class="spot-desc" data-i18n="spot6_desc">串聯首爾經紀公司周邊街區、漢江畔與韓國各地熱門寫真/MV 拍攝景點，一次體驗都市節奏與自然景致交織的同款路線。</p>
             <div id="detail-6" class="spot-detail-panel">
-              建議停留：110 分鐘｜動線安排：專車點對點接駁，免去跨區轉乘與步行負擔｜適用方案：小資族 &amp; 超豪華套餐
+              預計停留：110 分鐘｜動線安排：專車點對點接駁，免去跨區轉乘與步行負擔｜適用方案：小資族 &amp; 超豪華套餐
             </div>
             <div class="spot-footer">
-              <span class="spot-tag-line">專車點對點接駁</span>
-              <button type="button" class="detail-toggle-btn" onclick="toggleDetail('detail-6', this)">詳情 DETAIL +</button>
+              <span class="spot-tag-line" data-i18n="spot6_tag">專車點對點接駁</span>
+              <button type="button" class="detail-toggle-btn" onclick="toggleDetail('detail-6', this)" data-i18n="map_detail_btn">詳情 DETAIL +</button>
             </div>
           </div>
         </article>
       </div>
 
-      <p class="disclaimer-note">※ 註：本頁面所列地點皆依據公開節目、社群資訊與韓國旅遊資料整理，本行程為獨立規劃之主題旅遊服務，非藝人或經紀公司官方合作活動。</p>
+      <p class="disclaimer-note" data-i18n="map_disclaimer">※ 註：本頁面所列地點皆依據公開節目、社群資訊與韓國旅遊資料整理，本行程為獨立規劃之主題旅遊服務，非藝人或經紀公司官方行程。</p>
     </div>
   </section>
 
@@ -1286,12 +1286,12 @@
             <button type="button" class="day-btn" onclick="switchDay(5, this)">DAY 5</button>
           </div>
         </div>
-        <div id="dayTitle" class="day-content-title">DAY 1｜抵達韓國・同款咖啡廳與專輯選物起點</div>
-        <p id="dayDesc" class="day-content-desc">專車接機前往飯店辦理入住，走訪熱門同款咖啡廳與專輯周邊選物空間，晚間享用經典韓食並適應五天四夜旅程節奏。</p>
-        <p id="dayNote" class="day-content-note">包含服務：專車接送・隨行翻譯・旅遊保險・精選住宿</p>
+        <div id="dayTitle" class="day-content-title" data-i18n="day1_title">DAY 1｜抵達韓國・同款咖啡廳與專輯選物起點</div>
+        <p id="dayDesc" class="day-content-desc" data-i18n="day1_desc">專車接機前往飯店辦理入住，走訪熱門同款咖啡廳與專輯周邊選物空間，晚間享用經典韓食並適應五天四夜旅程節奏。</p>
+        <p id="dayNote" class="day-content-note" data-i18n="day1_note">包含服務：專車接送・隨行翻譯・旅遊保險・精選住宿</p>
       </div>
 
-      <p class="sim-price-note">※ 以上價格為大學行銷管理課程作業之模擬報價，非真實旅行社正式收費標準；合作網紅折扣碼享有 95 折優惠。</p>
+      <p class="sim-price-note" data-i18n="sim_price_note">※ 以上價格為大學行銷管理課程作業之模擬報價，非真實旅行社正式收費標準；合作網紅折扣碼享有 95 折優惠。</p>
     </div>
   </section>
 
@@ -1443,33 +1443,62 @@
 
   <!-- 互動功能腳本 -->
   <script>
-    const itineraryData = {
-      1: {
-        title: 'DAY 1｜抵達韓國・同款咖啡廳與專輯選物起點',
-        desc: '專車接機前往飯店辦理入住，走訪熱門同款咖啡廳與專輯周邊選物空間，晚間享用經典韓食並適應五天四夜旅程節奏。',
-        note: '包含服務：專車接送・隨行翻譯・旅遊保險・精選住宿'
-      },
-      2: {
-        title: 'DAY 2｜韓國全國同款路線・海岸與拍攝地巡禮',
-        desc: '依當期主題路線前往釜山或江陵等熱門同款城市，造訪 MV／畫報取景海岸與在地美食名店，由專車接駁免去跨區交通煩惱。',
-        note: '包含服務：跨區交通規劃・同款地點導覽・隨行翻譯'
-      },
-      3: {
-        title: 'DAY 3｜一日練習生體驗或自由探索・精選晚餐時光',
-        desc: '「超豪華追星套餐」包含一日練習生體驗（舞蹈/聲樂課程、韓系妝髮、錄音室試唱與寫真拍攝）；「小資族追星套餐」可自由探索或加購活動，晚間共享同款美食。',
-        note: '套餐差異：一日練習生體驗為「超豪華追星套餐（NT$24,900）」專屬包含項目'
-      },
-      4: {
-        title: 'DAY 4｜在地私房同款餐廳・美學街區深度體驗',
-        desc: '走訪藝人私房餐廳與特色選物街區，品嚐道地韓國料理並拍照留念，由隨行翻譯協助點餐與溝通。',
-        note: '包含服務：交通接駁・餐廳訂位與點餐翻譯・旅遊保險'
-      },
-      5: {
-        title: 'DAY 5｜最後採買・帶著韓國同款回憶返程',
-        desc: '上午安排最後補貨與行李整理，由專車送往機場辦理登機手續，結束五天四夜「跟著 idol 遊世界」的韓國全國之旅。',
-        note: '包含服務：機場專車接送・隨行協助・全程旅遊保險保障'
-      }
-    };
+  const itineraryData = {
+  zh: {
+    1: {
+      title: 'DAY 1｜抵達韓國・同款咖啡廳與專輯選物起點',
+      desc: '專車接機前往飯店辦理入住，走訪熱門同款咖啡廳與專輯周邊選物空間，晚間享用經典韓食並適應五天四夜旅程節奏。',
+      note: '包含服務：專車接送・隨行翻譯・旅遊保險・精選住宿'
+    },
+    2: {
+      title: 'DAY 2｜韓國全國同款路線・海岸與拍攝地巡禮',
+      desc: '依當期主題前往釜山或江陵等熱門同款城市，走訪 MV / 畫報取景海岸與在地美食名店，由專車接駁免去跨區交通煩惱。',
+      note: '包含服務：跨區交通規劃・同款地點導覽・隨行翻譯'
+    },
+    3: {
+      title: 'DAY 3｜一日練習生體驗或自由探索・絕讚晚餐時光',
+      desc: '「超豪華追星套餐」包含一日練習生體驗（舞蹈/聲樂課程、韓系妝髮、錄音室試唱與寫真拍攝）；「小資族追星套餐」可自由探索或加購活動。',
+      note: '套餐差異：一日練習生體驗為「超豪華追星套餐（NT$24,900）」專屬包含項目'
+    },
+    4: {
+      title: 'DAY 4｜在地私房同款餐廳・美學街區深度體驗',
+      desc: '走訪藝人私房餐廳與特色選物街區，品嚐道地韓國料理並拍照留念，由隨行翻譯協助點餐與溝通。',
+      note: '包含服務：交通接駁・餐廳訂位與點餐翻譯・旅遊保險'
+    },
+    5: {
+      title: 'DAY 5｜最後採買・帶著韓國同款回憶返程',
+      desc: '上午安排最後補貨與行李整理，由專車送往機場辦理登機手續，結束五天四夜「跟著 idol 遊世界」的韓國全國之旅。',
+      note: '包含服務：機場專車接送・隨行協助・全程旅遊保險保障'
+    }
+  },
+  en: {
+    1: {
+      title: 'DAY 1｜Arrival in Korea · Idol-Visited Cafés & Album Shops',
+      desc: 'Private airport transfer and hotel check-in, followed by popular idol-visited cafés and album/merch select shops. Enjoy classic Korean cuisine in the evening and settle into your 5D4N journey.',
+      note: 'Included: Private Transfers · Bilingual Interpreter · Travel Insurance · Selected Accommodation'
+    },
+    2: {
+      title: 'DAY 2｜Nationwide Idol Routes · Coastal & Filming Locations',
+      desc: 'Head to themed cities like Busan or Gangneung to visit iconic MV/photoshoot beaches and local food gems with private transfers for stress-free intercity travel.',
+      note: 'Included: Intercity Transport · Idol Spot Guiding · Bilingual Interpreter'
+    },
+    3: {
+      title: 'DAY 3｜One-Day Trainee Experience or Free Exploration',
+      desc: 'Deluxe Package includes the One-Day Trainee Experience (dance/vocal, idol styling, recording studio & photoshoot); Essential Package offers free exploration or optional add-ons.',
+      note: 'Package Note: One-Day Trainee Experience is exclusive to the Deluxe Fan Package (NT$24,900)'
+    },
+    4: {
+      title: 'DAY 4｜Local Celebrity Eateries & Aesthetic Neighborhoods',
+      desc: 'Explore idol-recommended local restaurants and curated select-shop districts. Enjoy authentic Korean dishes with seamless ordering assistance from our interpreter.',
+      note: 'Included: Private Transfers · Reservations & Ordering Translation · Travel Insurance'
+    },
+    5: {
+      title: 'DAY 5｜Final Shopping & Departure with Memories',
+      desc: 'Morning free time for last-minute shopping and packing, followed by a private transfer to the airport for your flight home, concluding your 5D4N idol-inspired Korea tour.',
+      note: 'Included: Airport Private Transfer · Departure Assistance · Full Travel Insurance'
+    }
+  }
+};
 
     function toggleMenu() {
       const nav = document.getElementById('navLinks');
@@ -1507,7 +1536,8 @@
       dayButtons.forEach(btn => btn.classList.remove('active'));
       btnElement.classList.add('active');
 
-      const info = itineraryData[dayNum];
+      const currentLang = document.documentElement.lang === 'en' ? 'en' : 'zh';
+      const info = itineraryData[currentLang][dayNum];
       if (info) {
         document.getElementById('dayTitle').textContent = info.title;
         document.getElementById('dayDesc').textContent = info.desc;
@@ -1524,10 +1554,12 @@
       if (input.length >= 3) {
         budgetDisc.classList.add('active');
         vipDisc.classList.add('active');
-        statusEl.textContent = `已套用折扣碼「${input}」：雙套餐皆享 95 折優惠！`;
+        const isEn = document.documentElement.lang === 'en';
+        statusEl.textContent = isEn ? `Promo code "${input}" applied: 5% off both packages!` : `已套用折扣碼「${input}」：雙套餐皆享 95 折優惠！`;
       } else {
         budgetDisc.classList.remove('active');
-        vipDisc.classList.remove('active');
+        const isEn = document.documentElement.lang === 'en';
+        statusEl.textContent = isEn ? 'Please enter a partner creator promo code (e.g., IDOL95) for 5% off.' : '請輸入合作網紅折扣碼（例如：IDOL95）以試算 95 折優惠。';
         statusEl.textContent = '請輸入合作網紅折扣碼（例如：IDOL95）以試算 95 折優惠。';
       }
     }
@@ -1648,6 +1680,36 @@ const translations = {
     'plan_b_f4': '✓ 含完整住宿、交通、旅遊保險與翻譯服務',
     'plan_b_btn': '預約諮詢超豪華追星套餐',
     'itin_heading': '五天四夜韓國全國行程亮點預覽',
+    'day1_title': 'DAY 1｜抵達韓國・同款咖啡廳與專輯選物起點',
+    'day1_desc': '專車接機前往飯店辦理入住，走訪熱門同款咖啡廳與專輯周邊選物空間，晚間享用經典韓食並適應五天四夜旅程節奏。',
+    'day1_note': '包含服務：專車接送・隨行翻譯・旅遊保險・精選住宿',
+    'sim_price_note': '※ 以上價格為大學行銷管理課程作業之模擬報價，非真實旅行社正式收費標準；合作網紅折扣碼享有 95 折優惠。',
+    'map_title': 'STAR MAP · 韓國全國明星同款足跡',
+    'map_desc': '精選韓星日常造訪的質感咖啡廳、私房韓食餐廳、MV 與畫報取景地及專輯周邊選物空間，橫跨首爾、釜山與江原道等熱門城市。',
+    'map_f_all': 'ALL 全部景點',
+    'map_f_cafe': 'CAFE 質感咖啡廳',
+    'map_f_dining': 'DINING 同款餐廳',
+    'map_f_spot': 'SPOT 景點與周邊店',
+    'spot1_name': '首爾聖水洞紅磚手沖咖啡空間',
+    'spot1_desc': '由舊倉庫改建的極簡咖啡廳，常出現在多組人氣男團與女團成員的日常社群打卡照中，保留原始水泥肌理與大片自然採光',
+    'spot1_tag': '預約窗邊口席位',
+    'map_detail_btn': '詳情 DETAIL +',
+    'spot2_name': '釜山海雲台熟成韓牛與海鮮料理',
+    'spot2_desc': '結合南韓港都海景與頂級韓牛、海鮮料理的人氣餐廳，也是許多偶像巡演至釜山時常造訪的同款美食聚餐據點。',
+    'spot2_tag': '免排隊預訂・翻譯協助',
+    'spot3_name': '漢南洞黑膠與 K-POP 概念選物店',
+    'spot3_desc': '結合音響試聽區、限量實體專輯與設計師周邊的複合式美學空間，可一次蒐集最新回歸專輯與韓國限定官方周邊。',
+    'spot3_tag': '專輯與周邊選物',
+    'spot4_name': '江陵海岸景觀咖啡與甜點工坊',
+    'spot4_desc': '坐擁東海海岸線的聊癒咖啡廳，常作為偶像畫報、MV 拍攝或度假vlog取景地，白天與黃昏都擁有極具電影感的景致。',
+    'spot4_tag': '海岸 MV 同款取景',
+    'spot5_name': '乙支路復古排骨湯與經典韓食',
+    'spot5_desc': '在地經營超過三十年的老字號韓食館，曾獲多檔韓國綜藝與偶像團綜拍攝介紹，品嚐最道地的韓國庶民風味。',
+    'spot5_tag': '團綜同款料理',
+    'spot6_name': '韓國經典拍攝地與經紀公司巡禮',
+    'spot6_desc': '串聯首爾經紀公司周邊街區、漢江畔與韓國各地熱門寫真/MV 拍攝景點，一次體驗都市節奏與自然景致交織的同款路線。',
+    'spot6_tag': '專車點對點接駁',
+    'map_disclaimer': '※ 註：本頁面所列地點皆依據公開節目、社群資訊與韓國旅遊資料整理，本行程為獨立規劃之主題旅遊服務，非藝人或經紀公司官方行程。',
     'lang_btn': 'EN'
   },
   en: {
@@ -1717,6 +1779,36 @@ const translations = {
     'plan_b_f4': '✓ Full accommodation, transport, insurance & interpreter',
     'plan_b_btn': 'INQUIRE DELUXE PACKAGE',
     'itin_heading': '5D4N Korea Itinerary Highlights',
+    'day1_title': 'DAY 1｜Arrival in Korea · Idol-Visited Cafés & Album Shops',
+    'day1_desc': 'Private airport transfer and hotel check-in, followed by popular idol-visited cafés and album/merch select shops. Enjoy classic Korean cuisine in the evening and settle into your 5D4N journey.',
+    'day1_note': 'Included: Private Transfers · Bilingual Interpreter · Travel Insurance · Selected Accommodation',
+    'sim_price_note': '* Note: Prices above are simulated quotes for a university marketing course project, not official travel agency rates. 5% off with partner creator promo codes.',
+    'map_title': 'STAR MAP · NATIONWIDE IDOL SPOTS',
+    'map_desc': 'Curated cafés, idol-visited restaurants, MV/photoshoot locations, and album select shops across Seoul, Busan, and Gangwon-do.',
+    'map_f_all': 'ALL SPOTS',
+    'map_f_cafe': 'CAFE',
+    'map_f_dining': 'DINING',
+    'map_f_spot': 'SPOT & MERCH',
+    'spot1_name': 'Seongsu Red-Brick Pour-Over Café',
+    'spot1_desc': 'A minimalist warehouse café featured in boy and girl group social posts, preserving raw concrete textures and abundant natural light.',
+    'spot1_tag': 'Window seat reservations',
+    'map_detail_btn': 'DETAIL +',
+    'spot2_name': 'Haeundae Aged Hanwoo & Seafood Dining',
+    'spot2_desc': 'A popular coastal restaurant pairing ocean views with premium Hanwoo beef and seafood—a frequent group-dining stop for idols on tour in Busan.',
+    'spot2_tag': 'Priority booking · Interpreter',
+    'spot3_name': 'Hannam Vinyl & K-POP Concept Shop',
+    'spot3_desc': 'An aesthetic space blending listening zones, limited albums, and designer merch so you can grab comebacks and Korea-exclusive releases in one stop.',
+    'spot3_tag': 'Albums & merch curation',
+    'spot4_name': 'Gangneung Coastal Café & Dessert Studio',
+    'spot4_desc': 'A seaside café along the East Coast often seen in idol pictorials, MVs, or vlogs—cinematic from daytime through sunset.',
+    'spot4_tag': 'Coastal MV filming spot',
+    'spot5_name': 'Euljiro Retro Galbi-tang & Classic Dining',
+    'spot5_desc': 'A 30+ year local favorite featured on Korean variety and idol shows, serving authentic everyday Korean comfort food.',
+    'spot5_tag': 'Variety-show dining',
+    'spot6_name': 'Classic Filming Spots & Agency District Tour',
+    'spot6_desc': 'Connects Seoul agency streets, the Han River, and nationwide MV/photoshoot landmarks for a balanced city-and-nature idol route.',
+    'spot6_tag': 'Point-to-point transfers',
+    'map_disclaimer': '* Note: Listed spots are curated from public broadcasts, social posts, and Korea tourism info. This is an independent themed tour service, not an official agency or artist program.',
     'lang_btn': '中文'
   }
 };
