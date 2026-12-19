@@ -1228,7 +1228,7 @@
       <div class="plan-grid">
         <!-- 方案 A：小資族追星套餐 -->
         <article class="plan-card">
-          <p class="plan-badge">ESSENTIAL EDITION</p>
+          <p class="plan-badge" data-i18n="plan_a_badge">基礎款</p>
           <h3 class="plan-name" data-i18n="plan_a_name">BUDGET IDOL｜小資族追星套餐</h3>
           <p class="plan-subtitle" data-i18n="plan_a_sub">高 CP 值入門首選，輕鬆踏出韓國全國同款第一步</p>
 
@@ -1252,7 +1252,7 @@
 
         <!-- 方案 B：超豪華追星套餐 -->
         <article class="plan-card vip">
-          <p class="plan-badge">SIGNATURE EDITION</p>
+          <p class="plan-badge" data-i18n="plan_b_badge">精選款</p>
           <h3 class="plan-name" data-i18n="plan_b_name">VIP IDOL｜超豪華追星套餐</h3>
           <p class="plan-subtitle" data-i18n="plan_b_sub">小團尊榮體驗，深入感受練習生與精品氛圍</p>
 
@@ -1292,7 +1292,7 @@
         <p id="dayNote" class="day-content-note" data-i18n="day1_note">包含服務：專車接送・隨行翻譯・旅遊保險・精選住宿</p>
       </div>
 
-      <p class="sim-price-note" data-i18n="sim_price_note">※ 以上價格為大學行銷管理課程作業之模擬報價，非真實旅行社正式收費標準；合作網紅折扣碼享有 95 折優惠。</p>
+      <p class="sim-price-note" data-i18n="sim_price_note">※ 以上價格為大學行銷管理課程作業之模擬報價，非真實旅行社正式收費標準。</p>
     </div>
   </section>
 
@@ -1300,7 +1300,7 @@
   <section id="experience" class="experience-section">
     <div class="section-container">
       <div class="section-header">
-        <p class="section-tag">VIP IDOL EXCLUSIVE</p>
+        <p class="section-tag" data-i18n="exp_tag">貴賓專屬體驗</p>
         <h2 class="section-title" data-i18n="exp_title">EXPERIENCE · 一日練習生體驗</h2>
         <p class="section-desc" data-i18n="exp_desc" style="margin-bottom: 48px;">專屬於「超豪華追星套餐」的深度文化企劃，走進韓國專業練習室與造型空間，親身體驗偶像出道前的日常節奏。*體驗內容皆可依個人喜好自由選擇與搭配組合。</p>
 
@@ -1361,7 +1361,7 @@
   <section id="contact" class="contact-section">
     <div class="section-container">
       <div class="section-header">
-        <p class="section-tag">INQUIRY &amp; RESERVATION</p>
+        <p class="section-tag" data-i18n="contact_tag">諮詢與預約</p>
         <h2 class="section-title" data-i18n="contact_title">CONTACT · 行程諮詢與聯絡</h2>
         <p class="section-desc" data-i18n="contact_desc">選擇你心儀的五天四夜韓國全國同款套餐或填寫合作網紅折扣碼，留下聯絡方式即可預約專屬行程顧問說明。</p>
       </div>
@@ -1375,15 +1375,15 @@
 
             <ul class="contact-list">
               <li>
-                <span>SERVICE SCOPE</span>
+                <span data-i18n="info_scope_label">服務範圍</span>
                 <div data-i18n="info_scope">五天四夜韓國全國明星同款行程（住宿、交通、保險、翻譯）</div>
               </li>
               <li>
-                <span>PACKAGES</span>
+                <span data-i18n="info_pkg_label">方案內容</span>
                 <div data-i18n="info_pkg">小資族追星套餐 NT$25,900（20人成團）／超豪華追星套餐 NT$39,900（5-10人成團）</div>
               </li>
               <li>
-                <span>PROMOTION</span>
+                <span data-i18n="info_promo_label">優惠活動</span>
                 <div data-i18n="info_promo">合作網紅折扣碼享 95 折優惠</div>
               </li>
             </ul>
@@ -1687,7 +1687,7 @@ const translations = {
     'day1_title': 'DAY 1｜抵達韓國・同款咖啡廳與專輯選物起點',
     'day1_desc': '專車接機前往飯店辦理入住，走訪熱門同款咖啡廳與專輯周邊選物空間，晚間享用經典韓食並適應五天四夜旅程節奏。',
     'day1_note': '包含服務：專車接送・隨行翻譯・旅遊保險・精選住宿',
-    'sim_price_note': '※ 以上價格為大學行銷管理課程作業之模擬報價，非真實旅行社正式收費標準；合作網紅折扣碼享有 95 折優惠。',
+    'sim_price_note': '※ 以上價格為大學行銷管理課程作業之模擬報價，非真實旅行社正式收費標準。',
     'map_title': 'STAR MAP · 韓國全國明星同款足跡',
     'map_desc': '精選韓星日常造訪的質感咖啡廳、私房韓食餐廳、MV 與畫報取景地及專輯周邊選物空間，橫跨首爾、釜山與江原道等熱門城市。',
     'map_f_all': 'ALL 全部景點',
@@ -1722,6 +1722,13 @@ const translations = {
     'spot6_detail': '預計停留：110 分鐘｜動線安排：專車點對點接駁，免去跨區轉乘與步行負擔｜適用方案：小資族 & 超豪華套餐',
     'starmap_tag': '韓國精選足跡',
     'plan_tag': '五天四夜追星套餐',
+    'plan_a_badge': '基礎款',
+    'plan_b_badge': '精選款',
+    'exp_tag': '貴賓專屬體驗',
+    'contact_tag': '諮詢與預約',
+    'info_scope_label': '服務範圍',
+    'info_pkg_label': '方案內容',
+    'info_promo_label': '優惠活動',
     'lang_btn': 'EN'
   },
   en: {
@@ -1796,7 +1803,7 @@ const translations = {
     'day1_title': 'DAY 1｜Arrival in Korea · Idol-Visited Cafés & Album Shops',
     'day1_desc': 'Private airport transfer and hotel check-in, followed by popular idol-visited cafés and album/merch select shops. Enjoy classic Korean cuisine in the evening and settle into your 5D4N journey.',
     'day1_note': 'Included: Private Transfers · Bilingual Interpreter · Travel Insurance · Selected Accommodation',
-    'sim_price_note': '* Note: Prices above are simulated quotes for a university marketing course project, not official travel agency rates. 5% off with partner creator promo codes.',
+    'sim_price_note': '* Note: Prices above are simulated quotes for a university marketing course project, not official travel agency rates.',
     'map_title': 'STAR MAP · NATIONWIDE IDOL SPOTS',
     'map_desc': 'Curated cafés, idol-visited restaurants, MV/photoshoot locations, and album select shops across Seoul, Busan, and Gangwon-do.',
     'map_f_all': 'ALL SPOTS',
@@ -1831,6 +1838,13 @@ const translations = {
     'spot6_detail': 'Estimated Stay: 110 mins | Logistics: Door-to-door private transfer with minimal walking | Packages: Essential & Deluxe',
     'starmap_tag': 'CURATED DESTINATIONS ACROSS KOREA',
     'plan_tag': '5 DAYS 4 NIGHTS IDOL PACKAGE',
+    'plan_a_badge': 'ESSENTIAL EDITION',
+    'plan_b_badge': 'SIGNATURE EDITION',
+    'exp_tag': 'VIP IDOL EXCLUSIVE',
+    'contact_tag': 'INQUIRY & RESERVATION',
+    'info_scope_label': 'SERVICE SCOPE',
+    'info_pkg_label': 'PACKAGES',
+    'info_promo_label': 'PROMOTION',
     'lang_btn': '中文'
   }
 };
